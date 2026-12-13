@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+out/
+.next/
+.astro/
+.vite/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Local Codex skills
+/.agents/skills/
+/skills-lock.json
+
+# Reference materials from the resume site
+/docs/references/resume.md
+/docs/references/cv seo.pdf
+/files/resume.pdf
+/images/photo.jpg
+/images/photo2.jpg
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.log
+/.vercel/
+/.netlify/
+
+# Editor and OS files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
