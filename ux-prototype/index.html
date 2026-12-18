@@ -1,0 +1,3030 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="ДИНАСТИЯ — агентство Владимира Глушича. Разработка сайтов, SEO, автоматизация, реклама и дизайн. Посмотрите услуги, цены и кейсы."
+    />
+    <title>Разработка сайтов и маркетинг для бизнеса | ДИНАСТИЯ</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #20262d;
+        --muted: #46515e;
+        --line: #cbd2da;
+        --panel: #f3f5f7;
+        --link: #174b84;
+        font-family: system-ui, sans-serif;
+        line-height: 1.55;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+      a {
+        color: var(--link);
+        text-underline-offset: 0.2em;
+      }
+      a:hover {
+        text-decoration-thickness: 0.15em;
+      }
+      a,
+      button {
+        overflow-wrap: anywhere;
+      }
+      :focus-visible {
+        outline: 3px solid var(--link);
+        outline-offset: 4px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.16;
+        overflow-wrap: break-word;
+      }
+      h1 {
+        max-width: 24ch;
+        font-size: clamp(1.8rem, 4.2vw, 3.25rem);
+      }
+      h2 {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+      }
+      h3 {
+        font-size: 1.12rem;
+      }
+      p,
+      .card ul {
+        margin: 0;
+      }
+      p {
+        max-width: 72ch;
+      }
+      [tabindex='-1'] {
+        scroll-margin-top: 1rem;
+      }
+
+      .wrap {
+        width: min(calc(100% - 2rem), 70rem);
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: relative;
+        border-bottom: 1px solid var(--line);
+      }
+      .site-footer {
+        border-top: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex;
+        gap: 1rem 1.75rem;
+        align-items: center;
+        min-height: 4rem;
+        padding-block: 0.65rem;
+      }
+
+      .footer-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: clamp(1.5rem, 4vw, 3.5rem);
+        padding-block: clamp(1.6rem, 4vw, 3.5rem);
+      }
+
+      .footer-intro {
+        display: grid;
+        align-content: space-between;
+        gap: 0.85rem;
+        min-block-size: 24.7rem;
+      }
+
+      .footer-intro img {
+        display: block;
+        width: min(100%, 17.875rem);
+        height: auto;
+        border-radius: 0.25rem;
+      }
+
+      .footer-quote,
+      .footer-quote blockquote {
+        margin: 0;
+      }
+
+      .footer-quote blockquote {
+        padding-inline-start: 0.75rem;
+        border-inline-start: 2px solid var(--ink);
+      }
+
+      .footer-quote p {
+        font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .footer-quote figcaption {
+        margin-block-start: 0.5rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .footer-contacts {
+        font-style: normal;
+      }
+
+      .footer-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        gap: clamp(1rem, 3vw, 2rem);
+      }
+
+      .footer-column p {
+        margin-block-end: 0.65rem;
+        font-weight: 700;
+      }
+
+      .footer-column ul {
+        display: grid;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .brand {
+        color: var(--ink);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .site-nav,
+      .actions,
+      .jump-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem 1.25rem;
+        align-items: center;
+      }
+
+      .site-nav {
+        flex: 1;
+      }
+      [aria-current='page'] {
+        font-weight: 700;
+      }
+      .menu-toggle {
+        display: none;
+      }
+
+      .button,
+      .menu-toggle {
+        min-height: 2.65rem;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid var(--ink);
+        border-radius: 0.25rem;
+        font: inherit;
+        font-weight: 650;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        color: #fff;
+        background: var(--ink);
+        text-decoration: none;
+      }
+
+      .button:hover {
+        background: var(--link);
+      }
+      .actions,
+      .jump-links {
+        margin-top: 0.2rem;
+      }
+
+      .jump-links a {
+        padding: 0.32rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.25rem;
+        background: white;
+      }
+
+      .block {
+        padding-block: clamp(1.6rem, 4vw, 3.5rem);
+      }
+      .block + .block {
+        border-top: 1px solid var(--line);
+      }
+      .block > .wrap {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .service-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.35rem 0.75rem;
+      }
+      .service-heading-tag {
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .service-period {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .service-period input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      .service-period label {
+        padding: 0.4rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 0.25rem;
+        cursor: pointer;
+      }
+      .service-period input:checked + label {
+        border-color: var(--ink);
+        color: #fff;
+        background: var(--ink);
+      }
+      .service-period input:focus-visible + label {
+        outline: 3px solid var(--link);
+        outline-offset: 3px;
+      }
+      .service-table[hidden] {
+        display: none;
+      }
+      .hero,
+      .contact {
+        background: var(--panel);
+      }
+      .hero p {
+        font-size: 1.06rem;
+      }
+      .about-intro > .wrap {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: clamp(1rem, 4vw, 3rem);
+        align-items: start;
+      }
+      .about-intro-copy {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .about-portrait {
+        display: block;
+        width: min(100%, 20rem);
+        height: auto;
+        border-radius: 0.25rem;
+        justify-self: end;
+      }
+      .price-line {
+        font-weight: 650;
+      }
+
+      .home-hero,
+      .founder-quote {
+        --intro-padding: clamp(1.6rem, 4vw, 3.5rem);
+        padding-block: var(--intro-padding);
+      }
+
+      .home-hero > .wrap {
+        container-type: inline-size;
+        gap: clamp(1rem, 2vw, 1.75rem);
+      }
+
+      .home-hero h1 {
+        max-width: none;
+        font:
+          800 13.7cqi / 1.04 Arial,
+          sans-serif;
+        letter-spacing: 0.025em;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .home-hero .hero-subtitle {
+        max-width: none;
+        font-size: clamp(1.35rem, 3.7cqi, 2.65rem);
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .home-hero .jump-links {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.55rem 0.65rem;
+      }
+
+      .home-hero .jump-links a {
+        display: grid;
+        min-block-size: 2.75rem;
+        padding: 0.4rem 0.3rem;
+        place-items: center;
+        text-align: center;
+      }
+
+      .home-hero-bottom {
+        display: grid;
+        max-width: 54%;
+        min-block-size: calc(clamp(6rem, 14vw, 13.5rem) - var(--intro-padding));
+        gap: 1.35rem;
+        align-content: space-between;
+        justify-items: start;
+      }
+
+      .home-hero .actions {
+        gap: 0.65rem;
+      }
+      .button-secondary {
+        background: #fff;
+        color: var(--ink);
+      }
+      .button-secondary:hover {
+        background: var(--panel);
+      }
+
+      .founder-quote {
+        --portrait-overlap: clamp(2.5rem, 6vw, 6rem);
+        scroll-margin-block-start: calc(var(--portrait-overlap) + 1rem);
+      }
+
+      .founder-quote > .wrap {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: clamp(1.1rem, 4vw, 3.5rem);
+        align-items: start;
+      }
+
+      .founder-quote-copy {
+        display: grid;
+        grid-area: 1 / 1;
+        gap: 0.85rem;
+        justify-items: start;
+      }
+
+      .founder-quote blockquote {
+        margin: 0;
+        padding-inline-start: 1rem;
+        border-inline-start: 2px solid var(--ink);
+        font-size: clamp(1rem, 1.65vw, 1.3rem);
+        line-height: 1.55;
+      }
+
+      .founder-quote blockquote p + p {
+        margin-block-start: 0.75rem;
+      }
+
+      .founder-portrait {
+        position: relative;
+        grid-area: 1 / 2;
+        width: min(100%, 20rem);
+        height: auto;
+        margin-block-start: calc(
+          -1 * (var(--intro-padding) + var(--portrait-overlap))
+        );
+        border-radius: 0.25rem;
+        justify-self: end;
+      }
+
+      .services-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: clamp(0.85rem, 3vw, 2.25rem);
+        align-items: end;
+      }
+
+      .services-intro-copy {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .services-example {
+        padding: 0.75rem 1rem;
+        border-inline-start: 2px solid var(--line);
+        background: var(--panel);
+        color: var(--muted);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 0.85rem;
+      }
+
+      .case-carousel-header,
+      .case-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .case-carousel-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .case-controls button {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.25rem;
+        color: var(--ink);
+        background: var(--panel);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .case-controls button[aria-disabled='true'] {
+        color: var(--muted);
+        background: #fff;
+        cursor: default;
+      }
+
+      .case-track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: min(92%, 46rem);
+        gap: 0.85rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+
+      .case-track:focus-visible {
+        outline-offset: -3px;
+      }
+
+      .case-track .card {
+        scroll-snap-align: start;
+      }
+
+      .card {
+        display: grid;
+        align-content: start;
+        gap: 0.65rem;
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.25rem;
+      }
+
+      .card ul {
+        padding-left: 1.2rem;
+      }
+      .card li + li {
+        margin-top: 0.35rem;
+      }
+
+      .case-card {
+        grid-template-rows: auto 1fr auto;
+      }
+      .case-details,
+      .case-details dd {
+        margin: 0;
+      }
+      .case-details dt {
+        font-weight: 700;
+      }
+      .case-details dd + dt {
+        margin-top: 0.55rem;
+      }
+      .case-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .case-tags a {
+        padding: 0.2rem 0.6rem;
+        border-radius: 1rem;
+        background: var(--panel);
+        font-size: 0.875rem;
+      }
+
+      .package-details {
+        margin: 0;
+      }
+      .package-details dt {
+        font-weight: 700;
+      }
+      .package-details dd {
+        margin: 0.15rem 0 0;
+      }
+      .package-details dd + dt {
+        margin-block-start: 0.75rem;
+      }
+      .package-popular {
+        justify-self: start;
+        font-weight: 700;
+      }
+      .package-result-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0 0.5rem;
+      }
+      .package-result-toggle {
+        min-block-size: 2.25rem;
+        padding: 0;
+        border: 0;
+        color: var(--link);
+        background: transparent;
+        font: inherit;
+        font-size: 0.875rem;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+      }
+      .package-result[data-collapsed] {
+        display: -webkit-box;
+        max-inline-size: 42ch;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+      .service-package-panels {
+        display: grid;
+        gap: 0.4rem;
+      }
+      .service-package-panels summary {
+        padding-block: 0.25rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .service-package-panels details > :not(summary) {
+        margin-block-start: 0.25rem;
+      }
+      .service-package-panels details > ul + p {
+        margin-block-start: 0.55rem;
+      }
+      .service-consultation {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .pricing > .wrap {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: clamp(1rem, 3vw, 2.5rem);
+        align-items: start;
+      }
+
+      .pricing-copy {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .pricing-services {
+        display: grid;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pricing-offer {
+        padding: clamp(1rem, 2.2vw, 1.75rem);
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .pricing-offer-total {
+        font-size: clamp(1.45rem, 3vw, 2.125rem);
+        font-weight: 750;
+        line-height: 1.15;
+      }
+
+      .pricing-offer a {
+        justify-self: start;
+        color: inherit;
+      }
+      .pricing-offer a:focus-visible {
+        outline-color: currentColor;
+      }
+
+      .home-contact > .wrap {
+        grid-template-areas: 'photo copy';
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: clamp(1.1rem, 4vw, 3.5rem);
+        align-items: center;
+      }
+
+      .home-contact-copy {
+        display: grid;
+        grid-area: copy;
+        gap: 0.85rem;
+      }
+
+      .home-contact-copy .actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        grid-auto-rows: 1fr;
+        gap: 0.65rem;
+        align-items: stretch;
+      }
+
+      .home-contact-copy .button {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .home-contact-photo {
+        display: block;
+        grid-area: photo;
+        width: 100%;
+        height: auto;
+        border-radius: 0.25rem;
+      }
+
+      .home-contact-postscript {
+        display: grid;
+        grid-column: 1 / -1;
+        gap: 0.2rem;
+      }
+
+      .home-contact-postscript p {
+        max-width: none;
+      }
+
+      .home-contact-postscript p:last-child {
+        color: var(--muted);
+      }
+
+      .faq {
+        max-width: 74ch;
+      }
+      .answer {
+        display: grid;
+        gap: 0.45rem;
+        padding-block: 0.8rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      thead {
+        background: var(--panel);
+      }
+      th,
+      td {
+        padding: 0.7rem 0.75rem;
+        border: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th:first-child {
+        width: 23%;
+      }
+      th:nth-child(3),
+      th:nth-child(4) {
+        width: 13%;
+      }
+      .topics-table td {
+        vertical-align: middle;
+      }
+
+      @media (max-width: 48rem) {
+        .about-intro > .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .about-portrait {
+          width: min(100%, 16rem);
+          justify-self: start;
+        }
+        .services-intro {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .pricing > .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .home-contact > .wrap {
+          grid-template-areas: 'copy' 'photo';
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .home-contact-photo {
+          width: min(100%, 26rem);
+        }
+        .founder-quote {
+          --portrait-overlap: 0.6rem;
+        }
+        .home-hero-bottom {
+          max-width: none;
+          min-block-size: 0;
+        }
+        .founder-quote > .wrap {
+          display: flow-root;
+        }
+        .founder-quote-copy {
+          display: block;
+        }
+        .founder-quote-copy blockquote {
+          margin-block-start: 0.7rem;
+        }
+        .founder-quote-copy > a {
+          display: inline-block;
+          margin-block-start: 0.85rem;
+        }
+        .founder-portrait {
+          float: right;
+          width: min(37vw, 9rem);
+          margin-inline-start: 0.85rem;
+          margin-block-end: 0.7rem;
+        }
+        .header-inner {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr) auto;
+          gap: 0.5rem;
+        }
+        .footer-inner {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .footer-intro {
+          align-content: start;
+          min-block-size: 0;
+        }
+        .footer-intro img {
+          width: min(100%, 20.375rem);
+        }
+        .menu-toggle {
+          display: inline-block;
+          justify-self: end;
+          max-inline-size: 100%;
+          padding-inline: 0.55rem;
+          font-size: 0.875rem;
+          color: var(--ink);
+          background: #fff;
+        }
+        .site-nav {
+          position: absolute;
+          z-index: 1;
+          inset: 100% 0 auto;
+          display: none;
+          align-items: stretch;
+          flex-direction: column;
+          gap: 0;
+          padding: 0.5rem 1rem;
+          border-bottom: 1px solid var(--line);
+          background: #fff;
+        }
+
+        .site-nav[data-open] {
+          display: flex;
+        }
+        .site-nav a {
+          padding: 0.5rem 0;
+        }
+        .header-cta {
+          padding-inline: 0.55rem;
+          font-size: 0.875rem;
+        }
+        .project-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 52rem) {
+        .home-hero .jump-links {
+          display: flex;
+          align-items: stretch;
+        }
+        .home-hero .jump-links a {
+          flex: 1 0 auto;
+          font-size: 0.875rem;
+          white-space: nowrap;
+        }
+      }
+
+      @media (max-width: 40rem) {
+        .footer-inner {
+          gap: 1rem;
+          padding-block: 1.25rem;
+        }
+        .footer-intro {
+          gap: 0.6rem;
+        }
+        .footer-intro img {
+          width: min(100%, 14rem);
+        }
+        .footer-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 0.75rem;
+        }
+        .footer-contact-column {
+          grid-column: 1 / -1;
+        }
+        .footer-contacts ul {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem 0.8rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+        table,
+        tbody,
+        th,
+        td {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        tbody {
+          display: grid;
+          gap: 0.75rem;
+        }
+        tbody tr {
+          display: grid;
+          gap: 0.4rem;
+          padding: 0.8rem;
+          border: 1px solid var(--line);
+        }
+        tbody th,
+        td {
+          width: auto;
+          padding: 0;
+          border: 0;
+        }
+        tbody th:first-child {
+          width: auto;
+        }
+        td::before {
+          display: block;
+          content: attr(data-label);
+          color: var(--muted);
+          font-size: 0.86rem;
+        }
+        .topics-table {
+          display: table;
+          overflow-wrap: anywhere;
+        }
+        .topics-table thead {
+          position: static;
+          width: auto;
+          height: auto;
+          overflow: visible;
+          clip-path: none;
+        }
+        .topics-table tbody {
+          display: table-row-group;
+        }
+        .topics-table tbody tr {
+          display: table-row;
+        }
+        .topics-table th,
+        .topics-table td {
+          display: table-cell;
+        }
+        .topics-table thead th:first-child {
+          width: 42%;
+        }
+        .topics-table td::before {
+          content: none;
+        }
+      }
+
+      @media (max-width: 21rem) {
+        .footer-nav {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#/">ДИНАСТИЯ</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Открыть меню
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+          <a href="#/services">Услуги и цены</a>
+          <a href="#/projects">Кейсы</a>
+          <a href="#/about">Обо мне</a>
+          <a data-contact href="#/#contact">Контакты</a>
+        </nav>
+        <a class="button header-cta" href="tel:+79180813073">Позвонить</a>
+      </div>
+    </header>
+
+    <main id="content"></main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-intro">
+          <img
+            src="../images/photo.jpg"
+            alt="Портрет Владимира Глушича"
+            width="852"
+            height="852"
+            loading="lazy"
+          />
+          <figure class="footer-quote">
+            <blockquote>
+              <p>Проект, как и пацан, должен быть ровным</p>
+            </blockquote>
+            <figcaption>© Глушич Владимир Олегович, 2026г. н. э.</figcaption>
+          </figure>
+        </div>
+        <nav class="footer-nav" aria-label="Ссылки в подвале">
+          <div class="footer-column">
+            <p>Услуги</p>
+            <ul role="list">
+              <li><a href="#/services#web">Сайты</a></li>
+              <li><a href="#/services#marketing">Маркетинг</a></li>
+              <li><a href="#/services#technical">Разработка</a></li>
+              <li><a href="#/services#advertising">Реклама</a></li>
+              <li><a href="#/services#automation">Автоматизация</a></li>
+              <li><a href="#/services#design">Дизайн</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <p>Берут чаще всего</p>
+            <ul role="list">
+              <li><a href="#/services#technical">Разработка на заказ</a></li>
+              <li><a href="#/services#seo-promotion">SEO-продвижение</a></li>
+              <li><a href="#/services#telegram-bot">ТГ-боты</a></li>
+              <li><a href="#/services#corporate-site">Корпоративный сайт</a></li>
+              <li><a href="#/services#direct-management">Ведение Директа</a></li>
+              <li><a href="#/services#web-design">Веб-дизайн</a></li>
+            </ul>
+          </div>
+          <div class="footer-column footer-contact-column">
+            <p>Контакты</p>
+            <address class="footer-contacts">
+              <ul role="list">
+                <li><a href="tel:+79180813073">+7 918 081-30-73</a></li>
+                <li><a href="https://t.me/olegovichvl">@olegovichvl</a></li>
+                <li><a href="mailto:gluguxweb@gmail.com">gluguxweb@gmail.com</a></li>
+              </ul>
+            </address>
+          </div>
+        </nav>
+      </div>
+    </footer>
+
+    <template
+      data-route="/"
+      data-title="Разработка сайтов и маркетинг для бизнеса | ДИНАСТИЯ"
+      data-description="ДИНАСТИЯ — агентство Владимира Глушича. Разработка сайтов, SEO, автоматизация, реклама и дизайн. Посмотрите услуги, цены и кейсы."
+    >
+      <section class="block hero home-hero">
+        <div class="wrap">
+          <h1>ДИНАСТИЯ</h1>
+          <p class="hero-subtitle">
+            <strong>Оо, очередная диджитал студия</strong>
+          </p>
+          <nav class="jump-links" aria-label="Направления услуг">
+            <a href="#/services#technical">Разработка</a>
+            <a href="#/services#marketing">Продвижение</a>
+            <a href="#/services#web">Сайты</a>
+            <a href="#/services#advertising">Реклама</a>
+            <a href="#/services#automation">Автоматизация</a>
+            <a href="#/services#design">Дизайн</a>
+          </nav>
+          <div class="home-hero-bottom">
+            <div class="actions">
+              <a class="button" href="tel:+79180813073">Позвонить</a>
+              <a class="button button-secondary" href="https://t.me/olegovichvl"
+                >Написать в Telegram</a
+              >
+            </div>
+            <a href="#/#about">Пролистай немного, и ты всё поймёшь</a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="block founder-quote"
+        id="about"
+        tabindex="-1"
+        aria-labelledby="founder-quote-heading"
+      >
+        <div class="wrap">
+          <img
+            class="founder-portrait"
+            src="../images/photo.jpg"
+            alt="Портрет Владимира Глушича"
+            width="852"
+            height="852"
+          />
+          <div class="founder-quote-copy">
+            <h2 id="founder-quote-heading">Это ещё кто?</h2>
+            <blockquote>
+              <p>
+                Я Владимир Глушич, веб-разработчик и специалист по маркетингу.
+                Создал «ДИНАСТИЮ», чтобы объединить эти два направления.
+              </p>
+              <p>
+                Вам не нужно разбираться в технологиях и искать разных
+                исполнителей - достаточно рассказать о задаче вашего бизнеса, а
+                я подберу подходящее решение и организую его реализацию.
+                Бла-бла-бла все понятно листаем дальше
+              </p>
+            </blockquote>
+            <a href="#/about">Подробнее обо мне</a>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <h2 id="packages" tabindex="-1">Ладно, и че они делаеют?</h2>
+          <p>
+            Я собрал четыре готовых решения для распространённых задач
+            бизнеса. У каждого пакета фиксированная стоимость и заранее
+            определённый объём работ. Вы сразу знаете, сколько заплатите и что
+            получите. Без неопределённых цен «от» и непредвиденных доплат.
+          </p>
+          <div class="cards">
+            <div class="card">
+              <p class="service-heading-tag package-popular">Популярное</p>
+              <h3>
+                <a href="#/services#quick-start">
+                  Брат, ничего нет, нужны заявки · 45 000 ₽
+                </a>
+              </h3>
+              <dl class="package-details">
+                <dt>Для кого?</dt>
+                <dd>
+                  Для бизнеса, который только запускается или ещё не
+                  представлен в интернете.
+                </dd>
+                <dt class="package-result-heading">
+                  Что получаете?
+                  <button
+                    type="button"
+                    class="package-result-toggle"
+                    aria-controls="quick-start-result"
+                    aria-expanded="false"
+                  >
+                    Показать полностью
+                  </button>
+                </dt>
+                <dd class="package-result" id="quick-start-result" data-collapsed>
+                  Лендинг, карточки компании в Яндекс Картах и 2ГИС, CRM для
+                  обработки заявок, базовую SEO-оптимизацию и настроенную
+                  Яндекс Метрику.
+                </dd>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>
+                <a href="#/services#restart">
+                  Вроде всё есть, заявок нет чёта · 70 000 ₽
+                </a>
+              </h3>
+              <dl class="package-details">
+                <dt>Для кого?</dt>
+                <dd>Для бизнеса, у которого есть сайт, но мало обращений.</dd>
+                <dt class="package-result-heading">
+                  Что получаете?
+                  <button
+                    type="button"
+                    class="package-result-toggle"
+                    aria-controls="restart-result"
+                    aria-expanded="false"
+                  >
+                    Показать полностью
+                  </button>
+                </dt>
+                <dd class="package-result" id="restart-result" data-collapsed>
+                  Переработку ключевой страницы сайта, исправление технических
+                  и SEO-ошибок, обновление карточек на картах, настройку
+                  аналитики и запуск рекламы в Яндекс Директе.
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3 id="audit-consultation" tabindex="-1">
+                <a href="#/services#audit-consultation">
+                  Вы как думаете? · 15 000 ₽
+                </a>
+              </h3>
+              <dl class="package-details">
+                <dt>Для кого?</dt>
+                <dd>
+                  Для тех, кто хочет понять, что улучшить в работе сайта и с
+                  чего начать продвижение.
+                </dd>
+                <dt class="package-result-heading">
+                  Что получаете?
+                  <button
+                    type="button"
+                    class="package-result-toggle"
+                    aria-controls="audit-consultation-result"
+                    aria-expanded="false"
+                  >
+                    Показать полностью
+                  </button>
+                </dt>
+                <dd class="package-result" id="audit-consultation-result" data-collapsed>
+                  Технический и SEO-аудит сайта, небольшое маркетинговое
+                  исследование каналов трафика, соцсетей и конкурентов. По
+                  итогам — онлайн-созвон с консультацией по дальнейшему
+                  развитию.
+                </dd>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>
+                <a href="#/services#content-growth">
+                  Я тут вообще-то по серьёзным делам · 100 000 ₽/мес.
+                </a>
+              </h3>
+              <dl class="package-details">
+                <dt>Для кого?</dt>
+                <dd>
+                  Для бизнеса, который хочет укреплять экспертность и
+                  наращивать свой вес в интернете.
+                </dd>
+                <dt class="package-result-heading">
+                  Что получаете?
+                  <button
+                    type="button"
+                    class="package-result-toggle"
+                    aria-controls="content-growth-result"
+                    aria-expanded="false"
+                  >
+                    Показать полностью
+                  </button>
+                </dt>
+                <dd class="package-result" id="content-growth-result" data-collapsed>
+                  Запуск блога для сайта, карт, соцсетей и других сервисов.
+                  Еженедельный выпуск статей, регулярная email-рассылка,
+                  профессиональная редактура, SEO-продвижение и техническое
+                  сопровождение.
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <p>
+            <strong>
+              Фиксированные цены. Понятный объём работ. Никаких неожиданных доплат.
+            </strong>
+          </p>
+          <p>
+            Рекламный бюджет оплачивается отдельно. Подробный состав и условия
+            пакетов представлены на странице услуг.
+          </p>
+          <div class="actions">
+            <a href="#/services#packages">Подробнее о пакетах</a>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <div class="services-intro">
+            <div class="services-intro-copy">
+              <h2>Ну а конкретнее можно??</h2>
+              <p>
+                Конечно можно. Выбирай какую задачу делаем, или можно собрать
+                несколько работ в один проект
+              </p>
+            </div>
+            <aside class="services-example" aria-label="Пример сочетания услуг">
+              <p>
+                Например, к запуску рекламы могу доработать страницу, на которую
+                попадут посетители, и настроить передачу заявок менеджеру.
+              </p>
+            </aside>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3>
+                <a href="#/services#web">Сайты</a>
+              </h3>
+              <p>
+                Лендинги, корпоративные сайты, каталоги и интернет-магазины.
+                Доработка, диагностика и поддержка.
+              </p>
+            </div>
+            <div class="card">
+              <h3><a href="#/services#marketing">Маркетинг</a></h3>
+              <p>
+                SEO, видимость в ИИ-поиске, карточки на картах, email-рассылки,
+                тексты и статьи.
+              </p>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3>
+                <a href="#/services#automation">Автоматизация</a>
+              </h3>
+              <p>
+                AI-автоматизация, интеграции с CRM и таблицами, Telegram-боты и
+                мини-приложения.
+              </p>
+            </div>
+            <div class="card">
+              <h3><a href="#/services#advertising">Реклама</a></h3>
+              <p>
+                Контекстная реклама в Яндекс Директе, таргет во ВКонтакте,
+                посевы в Telegram и во ВКонтакте.
+              </p>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3><a href="#/services#technical">Разработка</a></h3>
+              <p>
+                Веб- и мобильные приложения, внутренние сервисы, виджеты,
+                доработки и сопровождение.
+              </p>
+            </div>
+            <div class="card">
+              <h3><a href="#/services#design">Дизайн</a></h3>
+              <p>
+                Веб-дизайн, баннеры и печатные материалы, логотипы и фирменный
+                стиль.
+              </p>
+            </div>
+          </div>
+          <div class="actions">
+            <a href="#/services">Все услуги и цены</a>
+          </div>
+        </div>
+      </section>
+      <section class="block pricing">
+        <div class="wrap">
+          <div class="pricing-copy">
+            <h2>В целом, дешево</h2>
+            <ul class="price-line pricing-services" role="list">
+              <li><a href="#/services#web">Лендинг от 20 000 ₽</a></li>
+              <li>
+                <a href="#/services#seo-optimization"
+                  >SEO-аудит и оптимизация от 10 000 ₽</a
+                >
+              </li>
+              <li>
+                <a href="#/services#telegram-bot">Telegram-бот от 5 000 ₽</a>
+              </li>
+              <li>
+                <a href="#/services#direct-management"
+                  >Ведение Яндекс Директа · 15% от рекламного бюджета</a
+                >
+              </li>
+            </ul>
+            <p>
+              Итоговую стоимость отдельной услуги согласуем по объёму работ.
+            </p>
+            <div class="actions">
+              <a class="button" href="tel:+79180813073">уточнить детали</a>
+            </div>
+          </div>
+          <article
+            class="card pricing-offer"
+            aria-labelledby="pricing-offer-title"
+          >
+            <h3 id="pricing-offer-title">Брат, ничего нет, нужны заявки</h3>
+            <p class="pricing-offer-total">45 000 ₽ за пакет</p>
+            <p>
+              Лендинг, карточки компании в Яндекс Картах и 2ГИС, CRM для
+              обработки заявок, базовую SEO-оптимизацию и настроенную Яндекс
+              Метрику.
+            </p>
+            <a href="#/services#quick-start">Подробнее о пакете</a>
+          </article>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <h2>Так а почему заказать именно у них?</h2>
+          <div class="cards">
+            <div class="card">
+              <h3>Мы красивее</h3>
+              <p>
+                Эффективность сайта зависит как от качества технической
+                реализации, так и от грамотного маркетинга. Я объединяю эти
+                направления, чтобы учитывать коммерческие цели бизнеса уже на
+                этапе разработки.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Мы умнее</h3>
+              <p>
+                Вам необязательно знать, какой сайт, функционал или способ
+                продвижения необходим вашему бизнесу. Я анализирую задачу,
+                подбираю подходящие инструменты и определяю целесообразность их
+                внедрения.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Мы лучше</h3>
+              <p>
+                Прямое взаимодействие, оптимизация рабочих процессов и
+                привлечение специалистов только при необходимости позволяют мне
+                сохранять конкурентные цены и оперативно реализовывать проекты.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" aria-labelledby="home-cases-heading">
+        <div class="wrap">
+          <div class="case-carousel-header">
+            <h2 id="home-cases-heading">А, ну и шо-то там делали ещё</h2>
+            <div class="case-controls">
+              <button
+                type="button"
+                aria-label="Предыдущий кейс"
+                aria-controls="home-case-track"
+                aria-disabled="true"
+                data-case-step="-1"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Следующий кейс"
+                aria-controls="home-case-track"
+                data-case-step="1"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div
+            class="case-track"
+            id="home-case-track"
+            role="group"
+            aria-label="Карусель кейсов"
+            tabindex="0"
+          ></div>
+          <div class="actions">
+            <a href="#/projects">Или может го глянем все кейсы?</a>
+          </div>
+        </div>
+      </section>
+      <section class="block contact home-contact">
+        <div class="wrap" data-final-contact>
+          <div class="home-contact-postscript">
+            <p>
+              Пока ты изучал(а) наши услуги, мы продемонстрировали тебе одну из
+              них в действии.
+            </p>
+            <p>Ну, раз ты ещё тут)</p>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template
+      data-route="/services"
+      data-title="Услуги и цены на сайты, SEO и автоматизацию | ДИНАСТИЯ"
+      data-description="Цены на сайты, автоматизацию, разработку и дизайн. Разовые и помесячные услуги по маркетингу и рекламе, четыре готовых пакета."
+    >
+      <section class="block hero">
+        <div class="wrap">
+          <h1>Шо и по чем?</h1>
+          <p>
+            В целом, мы можем покрыть практически любую задачу. Любой каприз за
+            ваши деньги как говориться
+          </p>
+          <p>
+            Цены и сроки в каталоге ориентировочные, точную стоимость согласуем
+            до начала работ
+          </p>
+          <div class="actions">
+            <a class="button" href="tel:+79180813073">Позвонить</a>
+            <a class="button button-secondary" href="https://t.me/olegovichvl"
+              >Написать в Telegram</a
+            >
+          </div>
+          <nav class="jump-links" aria-label="Разделы каталога">
+            <a href="#/services#technical">Разработка</a>
+            <a href="#/services#web">Сайты</a>
+            <a href="#/services#seo-optimization">SEO</a>
+            <a href="#/services#automation">Автоматизация</a>
+            <a href="#/services#marketing">Маркетинг</a>
+            <a href="#/services#advertising">Реклама</a>
+            <a href="#/services#vk-ads">Таргет</a>
+            <a href="#/services#yandex-direct">Директ</a>
+            <a href="#/services#design">Дизайн</a>
+            <a href="#/services#email-newsletters">Рассылки</a>
+            <a href="#/services#telegram-bot">ТГ Боты</a>
+            <a href="#/services#company-listings">Карточки компаний</a>
+            <a href="#/services#site-audit">Диагностика сайта</a>
+          </nav>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <div class="service-heading">
+            <h2 id="packages" tabindex="-1">Пакетные предложения</h2>
+            <span class="service-heading-tag">пакетик брать будете?</span>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3 id="quick-start" tabindex="-1">
+                Брат, ничего нет, нужны заявки · 45 000 ₽
+              </h3>
+              <dl class="package-details">
+                <dt>Это для кого?</dt>
+                <dd>
+                  Для бизнеса, который только запускается или ещё не
+                  представлен в интернете. Создам всё необходимое, чтобы
+                  потенциальные клиенты могли найти вашу компанию,
+                  познакомиться с услугами и связаться с вами.
+                </dd>
+              </dl>
+              <div class="service-package-panels">
+                <details>
+                  <summary>Что входит?</summary>
+                  <ul>
+                    <li>Проектирование, дизайн и разработка лендинга.</li>
+                    <li>Адаптация сайта под мобильные устройства.</li>
+                    <li>Настройка способов приёма заявок.</li>
+                    <li>
+                      Подключение и настройка CRM-системы для обработки
+                      заявок.
+                    </li>
+                    <li>
+                      Создание и оформление карточек компании в Яндекс Картах
+                      и 2ГИС.
+                    </li>
+                    <li>Базовая SEO-оптимизация сайта.</li>
+                    <li>Подключение Яндекс Метрики и настройка целей.</li>
+                    <li>До двух раундов правок.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Что получаете?</summary>
+                  <p>
+                    Готовый сайт, присутствие на основных геосервисах, систему
+                    учёта заявок и настроенную инфраструктуру для дальнейшего
+                    продвижения и запуска рекламы.
+                  </p>
+                </details>
+                <details>
+                  <summary>Дополнительные возможности</summary>
+                  <ul>
+                    <li>
+                      Полноценный корпоративный сайт(до 5 страниц) вместо
+                      лендинга — +7 000 ₽.
+                    </li>
+                    <li>Сайт-каталог вместо лендинга — +7 000 ₽.</li>
+                    <li>
+                      Разработка интернет-магазина в рамках пакета не
+                      предусмотрена.
+                    </li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+            <div class="card">
+              <h3 id="restart" tabindex="-1">
+                Вроде всё есть, заявок нет чёта · 70 000 ₽
+              </h3>
+              <dl class="package-details">
+                <dt>Это для кого?</dt>
+                <dd>
+                  Для бизнеса, который уже вложился в создание сайта, но не
+                  получает ожидаемого количества обращений. Разберусь, что
+                  мешает привлечению клиентов, переработаю существующие
+                  инструменты и запущу рекламу.
+                </dd>
+              </dl>
+              <div class="service-package-panels">
+                <details>
+                  <summary>Что входит?</summary>
+                  <ul>
+                    <li>Технический и SEO аудит сайта.</li>
+                    <li>Переработка одной ключевой страницы сайта.</li>
+                    <li>Улучшение текстов и коммерческого предложения.</li>
+                    <li>
+                      Устранение выявленных технических ошибок в рамках
+                      согласованного объёма.
+                    </li>
+                    <li>SEO-оптимизация сайта.</li>
+                    <li>Подключение и настройка Яндекс Вебмастера.</li>
+                    <li>Настройка Яндекс Метрики и отслеживания обращений.</li>
+                    <li>
+                      Обновление карточек компании в Яндекс Картах и 2ГИС.
+                    </li>
+                    <li>
+                      Настройка и запуск одной рекламной кампании в Яндекс
+                      Директе.
+                    </li>
+                    <li>
+                      Анализ первых результатов рекламной кампании и её
+                      корректировка.
+                    </li>
+                    <li>До двух раундов правок.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Что получаете?</summary>
+                  <p>
+                    Обновлённый сайт и карточки компании на картах, устранение
+                    выявленных проблем и запуск рекламной кампании с настроенной
+                    аналитикой.
+                  </p>
+                </details>
+                <details>
+                  <summary>Дополнительные возможности</summary>
+                  <ul>
+                    <li>Переработка дополнительной страницы — +2 000 ₽.</li>
+                  </ul>
+                  <p>
+                    Рекламный бюджет Яндекс Директа не входит в стоимость
+                    пакета и согласовывается отдельно.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3 id="audit-consultation" tabindex="-1">
+                Вы как думаете? · 15 000 ₽
+              </h3>
+              <dl class="package-details">
+                <dt>Это для кого?</dt>
+                <dd>
+                  Для предпринимателей, которые хотят узнать, в каком
+                  направлении развивать сайт и какие каналы продвижения
+                  использовать. Изучу ваш бизнес с технической и маркетинговой
+                  сторон, определю, что можно улучшить и автоматизировать.
+                </dd>
+              </dl>
+              <div class="service-package-panels">
+                <details>
+                  <summary>Что входит?</summary>
+                  <ul>
+                    <li>Технический и SEO аудит сайта.</li>
+                    <li>Анализ удобства использования сайта.</li>
+                    <li>
+                      Анализ до трёх конкурентов и их цифрового присутствия.
+                    </li>
+                    <li>
+                      Оценка присутствия бизнеса в социальных сетях и
+                      геосервисах.
+                    </li>
+                    <li>
+                      Выявление возможностей для автоматизации
+                      бизнес-процессов и внедрения новых цифровых
+                      инструментов.
+                    </li>
+                    <li>Подготовка рекомендаций с расстановкой приоритетов.</li>
+                    <li>
+                      Индивидуальная онлайн-консультация по результатам
+                      исследования.
+                    </li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Что получаете?</summary>
+                  <p>
+                    Документ с выявленными проблемами, возможностями для
+                    развития и последовательным планом действий. Вы будете
+                    понимать, какие процессы можно улучшить и какие инструменты
+                    внедрить.
+                  </p>
+                </details>
+              </div>
+            </div>
+            <div class="card">
+              <h3 id="content-growth" tabindex="-1">
+                Я тут вообще-то по серьёзным делам · 100 000 ₽/мес.
+              </h3>
+              <dl class="package-details">
+                <dt>Это для кого?</dt>
+                <dd>
+                  Для бизнеса, который готов системно инвестировать в
+                  продвижение, развивать собственные каналы привлечения
+                  клиентов, укреплять экспертность и наращивать свой вес в
+                  интернете.
+                </dd>
+              </dl>
+              <div class="service-package-panels">
+                <details>
+                  <summary>Что входит?</summary>
+                  <ul>
+                    <li>Разработка контентной стратегии.</li>
+                    <li>Запуск и дальнейшее развитие блога на сайте.</li>
+                    <li>
+                      Подготовка технических заданий и редакционных брифов
+                      SEO-специалистом.
+                    </li>
+                    <li>Написание и редактура статей.</li>
+                    <li>
+                      Публикация материалов на сайте и существующих внешних
+                      площадках.
+                    </li>
+                    <li>
+                      Создание и оформление новых площадок для распространения
+                      контента при необходимости.
+                    </li>
+                    <li>
+                      Адаптация статей для социальных сетей, геосервисов и
+                      других каналов.
+                    </li>
+                    <li>
+                      Регулярные email-рассылки по существующей клиентской
+                      базе.
+                    </li>
+                    <li>SEO-продвижение.</li>
+                    <li>Техническое сопровождение сайта.</li>
+                    <li>Ежемесячный анализ результатов.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Объём публикаций</summary>
+                  <ul>
+                    <li>2 полноценные экспертные статьи в неделю.</li>
+                    <li>
+                      2 адаптированные мини-статьи для внешних площадок в
+                      неделю.
+                    </li>
+                    <li>1 email-рассылка в неделю.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Подход к созданию контента</summary>
+                  <p>
+                    Каждая статья начинается с исследования поискового спроса и
+                    подготовки редакционного брифа SEO-специалистом. Над
+                    материалами работает профессиональный редактор.
+                  </p>
+                </details>
+                <details>
+                  <summary>Что получаете?</summary>
+                  <p>
+                    Комплексное контентное сопровождение бизнеса. Системную
+                    работу над поисковой видимостью, расширением аудитории и
+                    развитием собственных каналов привлечения клиентов.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+          <p>
+            Стоимость каждого пакета фиксирована в рамках согласованного
+            объёма работ. Дополнительные задачи выполняются только после
+            согласования с клиентом. Расходы на рекламный бюджет, домены,
+            хостинг и платные сторонние сервисы не входят в стоимость пакетов.
+          </p>
+          <div class="actions">
+            <a class="button" href="tel:+79180813073">Позвонить</a>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap" data-consultation>
+          <div class="service-heading">
+            <h2 id="web" tabindex="-1">Сайты</h2>
+            <span class="service-heading-tag">сасайты</span>
+          </div>
+          <table class="service-table" role="table" aria-label="Сайты">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Срок или формат</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">Мультиссылка</th>
+                <td role="cell" data-label="Что входит">
+                  Мобильная страница со ссылками на соцсети, портфолио, резюме и
+                  товары. Кнопки для связи, заявки или записи.
+                </td>
+                <td role="cell" data-label="Стоимость">от 5 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">2 дня</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Лендинг</th>
+                <td role="cell" data-label="Что входит">
+                  Одна страница для услуги, продукта или акции. Описание предложения,
+                  условия и форма заявки или кнопка связи.
+                </td>
+                <td role="cell" data-label="Стоимость">от 20 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">3 дня</td>
+              </tr>
+              <tr role="row">
+                <th id="corporate-site" tabindex="-1" scope="row" role="rowheader">
+                  Корпоративный сайт
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Сайт компании до 5 страниц или сайт-каталог с карточками товаров и
+                  формой запроса без онлайн-оплаты.
+                </td>
+                <td role="cell" data-label="Стоимость">от 30 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">1 неделя</td>
+              </tr>
+              <tr role="row">
+                <th id="online-store" tabindex="-1" scope="row" role="rowheader">
+                  Интернет-магазин до 100 товаров
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Каталог до 100 товаров, карточки, корзина, стандартное оформление
+                  заказа, оплата и доставка.
+                </td>
+                <td role="cell" data-label="Стоимость">от 50 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">1–2 недели</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Расширенный интернет магазин</th>
+                <td role="cell" data-label="Что входит">
+                  Каталог от 100 товара или расширенные функции по задаче: сложные
+                  фильтры и интеграции с внешними сервисами.
+                </td>
+                <td role="cell" data-label="Стоимость">от 100 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">4–5 недель</td>
+              </tr>
+              <tr role="row">
+                <th id="site-fixes" tabindex="-1" scope="row" role="rowheader">
+                  Доработки сайта
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Правки мобильной версии, форм и корзины, обновление шаблонов,
+                  подключение готовых виджетов.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Срок или формат">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th id="site-audit" tabindex="-1" scope="row" role="rowheader">
+                  Диагностика сайта
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Поиск причин медленной загрузки, сбоев и проблем с отправкой заявок.
+                  Список необходимых исправлений.
+                </td>
+                <td role="cell" data-label="Стоимость">от 5 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">1–3 дня</td>
+              </tr>
+              <tr role="row">
+                <th id="site-support" tabindex="-1" scope="row" role="rowheader">
+                  Поддержка сайта
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Проверка страниц и форм, разбор сбоев, резервное копирование,
+                  обновление, согласованные правки и отчёт о работах.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Срок или формат">1 месяц</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap" data-consultation data-service-period>
+          <div class="service-heading" id="seo" tabindex="-1">
+            <h2 id="marketing" tabindex="-1">Маркетинг</h2>
+            <span class="service-heading-tag">органика</span>
+          </div>
+          <fieldset class="service-period" aria-label="Формат услуг · Маркетинг">
+            <input
+              type="radio"
+              id="marketing-one-time-option"
+              name="marketing-period"
+              data-service-mode
+              aria-controls="marketing-one-time"
+              checked
+            />
+            <label for="marketing-one-time-option">Разовые</label>
+            <input
+              type="radio"
+              id="marketing-monthly-option"
+              name="marketing-period"
+              data-service-mode
+              aria-controls="marketing-monthly"
+            />
+            <label for="marketing-monthly-option">Помесячно</label>
+          </fieldset>
+          <table
+            class="service-table"
+            role="table"
+            id="marketing-one-time"
+            data-service-table
+            aria-label="Маркетинг · разовые услуги"
+          >
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Примерный срок</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th id="seo-optimization" tabindex="-1" scope="row" role="rowheader">
+                  SEO-аудит и оптимизация
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Настройка и оптимизация сайта под поисковую выдачу, подготовка к
+                  запуску рекламы
+                </td>
+                <td role="cell" data-label="Стоимость">от 10 000 ₽</td>
+                <td role="cell" data-label="Примерный срок">1 неделя</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Видимость в ИИ-поиске (GEO)</th>
+                <td role="cell" data-label="Что входит">
+                  Проверка упоминаний компании и её сайта в ответах ИИ по выбранным
+                  запросам, рекомендации и доработка ключевых страниц.
+                </td>
+                <td role="cell" data-label="Стоимость">от 10 000 ₽</td>
+                <td role="cell" data-label="Примерный срок">1 неделя</td>
+              </tr>
+              <tr role="row">
+                <th id="company-listings" tabindex="-1" scope="row" role="rowheader">
+                  Оформление карточек на картах и в справочниках
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Создание или обновление карточки в Яндекс Картах, 2ГИС и профильных
+                  справочниках, заполнение контактов, часов работы, услуг и
+                  фотографий.
+                </td>
+                <td role="cell" data-label="Стоимость">от 6 000 ₽</td>
+                <td role="cell" data-label="Примерный срок">2-3 дня</td>
+              </tr>
+              <tr role="row">
+                <th id="email-newsletters" tabindex="-1" scope="row" role="rowheader">
+                  Настройка email-рассылок
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Подключение сервиса рассылок, загрузка существующей базы, настройка
+                  отправителя, шаблон письма и тестовая отправка.
+                </td>
+                <td role="cell" data-label="Стоимость">от 6 000 ₽</td>
+                <td role="cell" data-label="Примерный срок">2–4 дня</td>
+              </tr>
+              <tr role="row">
+                <th id="seo-content" tabindex="-1" scope="row" role="rowheader">
+                  Тексты, статьи и посты
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Тексты для сайта, SEO-статьи для блога, посты для каналов и
+                  сообществ.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Примерный срок">По объёму работ</td>
+              </tr>
+            </tbody>
+          </table>
+          <table
+            class="service-table"
+            role="table"
+            id="marketing-monthly"
+            data-service-table
+            hidden
+            aria-label="Маркетинг · ежемесячные услуги"
+          >
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Формат</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th id="seo-promotion" tabindex="-1" scope="row" role="rowheader">
+                  SEO-продвижение
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Полноценная SEO-настройка сайта, продвижение в поисковой выдаче
+                  Google и Яндекс.
+                </td>
+                <td role="cell" data-label="Стоимость">от 15 000 ₽</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Продвижение в ИИ-поиске (GEO)</th>
+                <td role="cell" data-label="Что входит">
+                  Продвижение информации о компании в ответах ИИ в гугл и Яндекс
+                </td>
+                <td role="cell" data-label="Стоимость">от 10 000 ₽</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Гео-продвижение</th>
+                <td role="cell" data-label="Что входит">
+                  Введение и обновление карточек компании на Яндекс картах/2Гис,
+                  согласованых справочниках
+                </td>
+                <td role="cell" data-label="Стоимость">от 5 000 ₽</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Email-маркетинг</th>
+                <td role="cell" data-label="Что входит">
+                  Регулярные email-рассылки по готовой базе клиентов, настройка писем,
+                  аналитика, отчеты.
+                </td>
+                <td role="cell" data-label="Стоимость">от 5 000 ₽</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Контент-маркетинг</th>
+                <td role="cell" data-label="Что входит">
+                  Выпуск статей, постов с согласованной периодичностью.
+                  Профессиональная редактура.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap" data-consultation>
+          <div class="service-heading">
+            <h2 id="technical" tabindex="-1">Разработка</h2>
+            <span class="service-heading-tag">сделать, починить, прикрутить</span>
+          </div>
+          <table class="service-table" role="table" aria-label="Разработка">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">Разработка веб-приложений</th>
+                <td role="cell" data-label="Что входит">
+                  Сервис, платформа, кабинеты клиентов, партнёров и сотрудников
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Мобильные приложения</th>
+                <td role="cell" data-label="Что входит">
+                  Разработка приложений для iOS и Android
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Внутренние сервисы для команды</th>
+                <td role="cell" data-label="Что входит">
+                  Учёт заявок, назначение ответственных, управление статусами и отчёты
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Виджеты</th>
+                <td role="cell" data-label="Что входит">
+                  Расчёт стоимости, подбор по параметрам, пошаговые формы и опросы,
+                  Калькуляторы, подборщики и квизы
+                </td>
+                <td role="cell" data-label="Стоимость">От 10 000 ₽</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Разовые доработки приложений</th>
+                <td role="cell" data-label="Что входит">
+                  Новые функции, обновление экранов и исправление ошибок
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  Ежемесячное сопровождение приложений
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Разбор сбоев, обновления, небольшие доработки и отчёт за месяц
+                </td>
+                <td role="cell" data-label="Стоимость">От 30 000 ₽/мес.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap" data-consultation data-service-period>
+          <div class="service-heading">
+            <h2 id="advertising" tabindex="-1">Реклама</h2>
+            <span class="service-heading-tag">платный трафик</span>
+          </div>
+          <fieldset class="service-period" aria-label="Формат услуг · Реклама">
+            <input
+              type="radio"
+              id="advertising-one-time-option"
+              name="advertising-period"
+              data-service-mode
+              aria-controls="advertising-one-time"
+              checked
+            />
+            <label for="advertising-one-time-option">Разовые</label>
+            <input
+              type="radio"
+              id="advertising-monthly-option"
+              name="advertising-period"
+              data-service-mode
+              aria-controls="advertising-monthly"
+            />
+            <label for="advertising-monthly-option">Помесячно</label>
+          </fieldset>
+          <table
+            class="service-table"
+            role="table"
+            id="advertising-one-time"
+            data-service-table
+            aria-label="Реклама · разовые услуги"
+          >
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Срок</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th id="yandex-direct" tabindex="-1" scope="row" role="rowheader">
+                  Контекстная реклама
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Подбор запросов, подготовка объявлений, настройка целей и запуск
+                  рекламной кампании в Яндекс Директе
+                </td>
+                <td role="cell" data-label="Стоимость">15-20% от рекламного бюджета</td>
+                <td role="cell" data-label="Срок">2-4 дня</td>
+              </tr>
+              <tr role="row">
+                <th id="vk-ads" tabindex="-1" scope="row" role="rowheader">
+                  Таргетированная реклама
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Подбор аудиторий, подготовка объявлений, настройка отслеживания
+                  заявок и запуск кампании во ВКонтакте
+                </td>
+                <td role="cell" data-label="Стоимость">15-20% от рекламного бюджета</td>
+                <td role="cell" data-label="Срок">2-4 дня</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Посевы</th>
+                <td role="cell" data-label="Что входит">
+                  Подбор каналов и сообществ, подготовка рекламных постов и
+                  организация размещений в Telegram и ВКонтакте
+                </td>
+                <td role="cell" data-label="Стоимость">15-20% от рекламного бюджета</td>
+                <td role="cell" data-label="Срок">По согласованию</td>
+              </tr>
+            </tbody>
+          </table>
+          <table
+            class="service-table"
+            role="table"
+            id="advertising-monthly"
+            data-service-table
+            hidden
+            aria-label="Реклама · ежемесячные услуги"
+          >
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Формат</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th id="direct-management" tabindex="-1" scope="row" role="rowheader">
+                  Контекст (Яндекс Директ)
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Управление кампаниями, контроль расходов и заявок, тестирование
+                  объявлений, отчёт за месяц.
+                </td>
+                <td role="cell" data-label="Стоимость">15% от рекламного бюджета</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Таргет (ВКонтакте)</th>
+                <td role="cell" data-label="Что входит">
+                  Управление кампаниями, тестирование аудиторий и объявлений, анализ
+                  заявок, отчёт за месяц.
+                </td>
+                <td role="cell" data-label="Стоимость">15% от рекламного бюджета</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Посевы (Telegram и ВКонтакте)</th>
+                <td role="cell" data-label="Что входит">
+                  План размещений на месяц, подбор площадок, подготовка и размещение
+                  постов, отчёт по результатам.
+                </td>
+                <td role="cell" data-label="Стоимость">15% от рекламного бюджета</td>
+                <td role="cell" data-label="Формат">ежемесячно</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap" data-consultation>
+          <div class="service-heading">
+            <h2 id="automation" tabindex="-1">Автоматизация</h2>
+            <span class="service-heading-tag">чтоб само туда сюда</span>
+          </div>
+          <table class="service-table" role="table" aria-label="Автоматизация">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Срок или формат</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">AI автоматизация</th>
+                <td role="cell" data-label="Что входит">
+                  Один сценарий на n8n: обработка заявок, извлечение данных или
+                  черновики ответов. Передача результата в CRM, таблицу или
+                  мессенджер. Тестирование и инструкция.
+                </td>
+                <td role="cell" data-label="Стоимость">от 20 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">5-7 дней</td>
+              </tr>
+              <tr role="row">
+                <th id="service-integration" tabindex="-1" scope="row" role="rowheader">
+                  Интеграция сервисов и автоматизация
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Подключение сайта, CRM и таблиц. Автоматическая передача заявок,
+                  заказов и статусов, уведомления сотрудникам.
+                </td>
+                <td role="cell" data-label="Стоимость">от 10 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">1–2 недели</td>
+              </tr>
+              <tr role="row">
+                <th id="telegram-bot" tabindex="-1" scope="row" role="rowheader">
+                  Telegram-бот для бизнеса
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Ответы на частые вопросы, приём заявок, запись на услуги и
+                  уведомления менеджеру.
+                </td>
+                <td role="cell" data-label="Стоимость">от 5 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">2–7 дней</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Мини-приложения в Telegram</th>
+                <td role="cell" data-label="Что входит">
+                  Каталог, онлайн-запись или личный кабинет внутри Telegram.
+                </td>
+                <td role="cell" data-label="Стоимость">От 40 000 ₽</td>
+                <td role="cell" data-label="Срок или формат">1 месяц</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Поддержка бота или интеграции</th>
+                <td role="cell" data-label="Что входит">
+                  Проверка передачи данных и уведомлений, разбор сбоев, небольшие
+                  исправления.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Срок или формат">1 месяц</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap" data-consultation>
+          <div class="service-heading">
+            <h2 id="design" tabindex="-1">Дизайн</h2>
+            <span class="service-heading-tag">чтоб красиво</span>
+          </div>
+          <table class="service-table" role="table" aria-label="Дизайн">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Услуга</th>
+                <th scope="col" role="columnheader">Что входит</th>
+                <th scope="col" role="columnheader">Стоимость</th>
+                <th scope="col" role="columnheader">Срок</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th id="web-design" tabindex="-1" scope="row" role="rowheader">
+                  Веб-дизайн
+                </th>
+                <td role="cell" data-label="Что входит">
+                  Макеты лендингов и многостраничных сайтов в Figma. Версии для
+                  компьютера и телефона.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Срок">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Графический дизайн</th>
+                <td role="cell" data-label="Что входит">
+                  Баннеры, обложки и превью для сайта, рекламы и соцсетей. Визитки,
+                  меню, листовки и афиши с подготовкой макетов к печати.
+                </td>
+                <td role="cell" data-label="Стоимость">По объёму работ</td>
+                <td role="cell" data-label="Срок">По объёму работ</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Логотип и фирменный стиль</th>
+                <td role="cell" data-label="Что входит">
+                  Логотип, фирменные цвета и шрифты, краткие правила использования,
+                  два примера оформления материалов.
+                </td>
+                <td role="cell" data-label="Стоимость">от 20 000  ₽</td>
+                <td role="cell" data-label="Срок">10-14 дней</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <h2 id="topics-heading">Темки</h2>
+          <table class="topics-table" aria-labelledby="topics-heading">
+            <thead>
+              <tr>
+                <th scope="col">Услуга</th>
+                <th scope="col">Что входит</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Серый трафик</th>
+                <td rowspan="9">Ладно ладно, таким не занимаемся, пока что ...</td>
+              </tr>
+              <tr>
+                <th scope="row">Мемкоины</th>
+              </tr>
+              <tr>
+                <th scope="row">Криптосигналы</th>
+              </tr>
+              <tr>
+                <th scope="row">NFT на сдачу</th>
+              </tr>
+              <tr>
+                <th scope="row">Накрутка аудитории</th>
+              </tr>
+              <tr>
+                <th scope="row">Инфобиз и прогревы</th>
+              </tr>
+              <tr>
+                <th scope="row">Слив инсайдов</th>
+              </tr>
+              <tr>
+                <th scope="row">Черный пиар</th>
+              </tr>
+              <tr>
+                <th scope="row">Спам боты</th>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <h2>Вопросы о заказе</h2>
+          <div class="faq">
+            <div class="answer">
+              <h3>Как узнать итоговую цену?</h3>
+              <p>
+                Опишите задачу и пришлите ссылку на сайт, если он есть. Я уточню
+                детали, определю объём работ и согласую с вами смету и сроки.
+              </p>
+            </div>
+            <div class="answer">
+              <h3>Можно заказать одну доработку или разовую проверку?</h3>
+              <p>
+                Да. Можно начать с одной задачи, например исправления формы,
+                технической диагностики или SEO-аудита. Если по ходу работы
+                появятся новые задачи, обсудим их отдельно.
+              </p>
+            </div>
+            <div class="answer">
+              <h3>Есть ли поддержка после запуска?</h3>
+              <p>
+                Можно заказать разовую доработку или ежемесячное сопровождение.
+                Объём, режим связи и порядок реакции фиксируем заранее.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block contact home-contact">
+        <div class="wrap" data-final-contact></div>
+      </section>
+    </template>
+
+    <template
+      data-route="/projects"
+      data-title="Проекты Владимира Глушича | ДИНАСТИЯ"
+      data-description="Проекты по разработке, SEO и автоматизации. Сайт ветклиники, корзина для доставки, блог бизнес-клуба и сайт сети бильярдных клубов."
+    >
+      <section class="block hero">
+        <div class="wrap">
+          <h1>Не только кучеряво базарим, но и реально дела делали</h1>
+          <p>
+            Собрал тут несколько последних работ, по разным сферам. Если один
+            из проектов похож на вашу задачу, упомяните его в сообщении.
+          </p>
+          <div class="actions">
+            <a class="button" href="tel:+79180813073">Позвонить</a>
+          </div>
+          <nav class="jump-links" aria-label="Кейсы">
+            <a href="#/projects#business-club-seo">BIZPEOPLE FAMILY</a>
+            <a href="#/projects#food-delivery">Кастрюля</a>
+            <a href="#/projects#billiard-clubs">БК «Чемпион»</a>
+            <a href="#/projects#language">Language</a>
+            <a href="#/projects#clinic-website">«Ветеринар в кармане»</a>
+            <a href="#/projects#ipoteka">«Ипотекарь и К»</a>
+            <a href="#/projects#word-swipe">Word Swipe</a>
+            <a href="#/projects#sin-murena">SIN MURENA</a>
+            <a href="#/projects#design-lab">Design Lab</a>
+          </nav>
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <div class="cards project-grid">
+            <article class="card case-card">
+              <h2 id="business-club-seo" tabindex="-1">BIZPEOPLE FAMILY</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>бизнес-клуб Санкт-Петербурга.</dd>
+                <dt>Задача</dt>
+                <dd>
+                  комплексное SEO-сопровождение и увеличение поисковой видимости
+                  сайта.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  запуск блога с нуля, разработка контентной стратегии,
+                  исследование семантики, подготовка брифов для авторов,
+                  SEO-оптимизация контента и развитие структуры сайта.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  расширение семантического охвата сайта, рост позиций в поисковых
+                  системах, выход по ряду запросов в топ и появление в нейровыдаче
+                  Google.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#seo-promotion">SEO-продвижение</a>
+                <a href="#/services#marketing">Структура сайта</a>
+                <a href="#/services#seo-content">SEO-контент</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="food-delivery" tabindex="-1">Кастрюля</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>сервис доставки еды.</dd>
+                <dt>Задача</dt>
+                <dd>
+                  реализация нестандартного сценария оформления и обработки
+                  заказов, выходящего за рамки штатных возможностей Tilda.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  разработка кастомного модуля корзины, автоматический расчёт
+                  стоимости доставки по географическим зонам, интеграция с
+                  Frontpad посредством Webhooks, Cloudflare Worker и стороннего
+                  API.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  успешно реализована индивидуальная логика оформления, расчёта
+                  доставки и автоматизированной передачи заказов.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#telegram-bot">ТГ-боты</a>
+                <a href="#/services#service-integration">Интеграции</a>
+                <a href="#/services#technical">Разработка на заказ</a>
+                <a href="#/services#site-fixes">Доработки сайта</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="billiard-clubs" tabindex="-1">БК «Чемпион»</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>коммерческий сайт сети.</dd>
+                <dt>Задача</dt>
+                <dd>создание цифровой инфраструктуры бизнеса с нуля.</dd>
+                <dt>Решение</dt>
+                <dd>
+                  проектирование архитектуры сайта, разработка дизайна, запуск
+                  сайта и интернет-магазина на WordPress и WooCommerce, настройка
+                  приёма заявок и CRM, работа с геосервисами, запуск блога.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  создана единая цифровая инфраструктура для представления
+                  бизнеса, продаж, привлечения клиентов и дальнейшего продвижения.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#corporate-site">Сайт компании</a>
+                <a href="#/services#online-store">Интернет-магазин</a>
+                <a href="#/services#web-design">Дизайн</a>
+                <a href="#/services#service-integration">Интеграции</a>
+                <a href="#/services#company-listings">Карточки на картах</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="language" tabindex="-1">Language</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>школа английского языка.</dd>
+                <dt>Задача</dt>
+                <dd>
+                  комплексное развитие сайта, повышение поисковой видимости и
+                  настройка инструментов привлечения и обработки заявок.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  технический аудит, выявление ошибок вёрстки, комплексная
+                  SEO-оптимизация, внедрение микроразметки, сбор семантического
+                  ядра, запуск блога и подготовка контентных брифов. Подключение и
+                  настройка CRM-системы, настройка Яндекс Метрики и сопровождение
+                  рекламных кампаний в Яндекс Директе.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  оптимизирован сайт, сформирована семантическая база для
+                  поискового продвижения, запущен блог и настроена инфраструктура
+                  для привлечения, аналитики и обработки заявок.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#site-audit">Техаудит</a>
+                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+                <a href="#/services#service-integration">Интеграции</a>
+                <a href="#/services#direct-management">Ведение Директа</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="clinic-website" tabindex="-1">«Ветеринар в кармане»</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>ветеринарная клиника.</dd>
+                <dt>Задача</dt>
+                <dd>создание коммерческого сайта под ключ в сжатые сроки.</dd>
+                <dt>Решение</dt>
+                <dd>
+                  проектирование структуры, веб-дизайн, разработка на Tilda,
+                  SEO-оптимизация, подключение домена и публикация.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  полный цикл разработки и запуск сайта с нуля за одну неделю.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#web">Разработка сайтов</a>
+                <a href="#/services#web-design">Дизайн</a>
+                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="ipoteka" tabindex="-1">«Ипотекарь и К»</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>ипотечная компания.</dd>
+                <dt>Задача</dt>
+                <dd>
+                  модернизация существующего сайта, расширение функциональных
+                  возможностей и развитие поискового продвижения.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  редизайн сайта, переработка структуры, разработка ипотечного
+                  калькулятора, комплексная SEO-оптимизация, запуск блога и
+                  техническое сопровождение.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  обновлён сайт компании, реализован инструмент расчёта ипотеки
+                  для потенциальных клиентов и создана основа для дальнейшего
+                  поискового продвижения.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#web-design">Дизайн</a>
+                <a href="#/services#technical">Разработка на заказ</a>
+                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+                <a href="#/services#site-support">Поддержка сайта</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="word-swipe" tabindex="-1">Word Swipe</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>
+                  собственное веб-приложение для изучения английской лексики.
+                </dd>
+                <dt>Задача</dt>
+                <dd>
+                  создание интерактивного инструмента для запоминания иностранных
+                  слов с удобным пользовательским интерфейсом.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  проектирование интерфейса и архитектуры приложения, разработка
+                  на JavaScript, HTML и CSS без использования фреймворков,
+                  реализация интерактивных карточек, жестового управления,
+                  анимаций, управления состоянием приложения и сохранения
+                  прогресса через LocalStorage.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  разработано и опубликовано функциональное веб-приложение с
+                  собственной логикой обучения, интерактивным интерфейсом и
+                  локальным хранением пользовательских данных.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#technical">Разработка на заказ</a>
+                <a href="#/services#web-design">Дизайн</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="sin-murena" tabindex="-1">SIN MURENA</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>интернет-магазин женского нижнего белья.</dd>
+                <dt>Задача</dt>
+                <dd>
+                  улучшение технического состояния и представления
+                  интернет-магазина в поисковой выдаче.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  технический аудит сайта на Tilda, выявление ошибок реализации
+                  дизайн-макета из Figma, проработка структуры каталога,
+                  оптимизация метатегов и настройка поисковых сниппетов страниц.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  выявлены технические недостатки сайта, оптимизированы поисковые
+                  настройки коммерческих страниц и их представление в поисковой
+                  выдаче.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#site-audit">Техаудит</a>
+                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+                <a href="#/services#marketing">Структура сайта</a>
+              </div>
+            </article>
+            <article class="card case-card">
+              <h2 id="design-lab" tabindex="-1">Design Lab</h2>
+              <dl class="case-details">
+                <dt>Проект</dt>
+                <dd>студия дизайна.</dd>
+                <dt>Задача</dt>
+                <dd>
+                  выявление технических недостатков сайта и улучшение его
+                  поисковой оптимизации.
+                </dd>
+                <dt>Решение</dt>
+                <dd>
+                  технический аудит сайта на Tilda, выявление ошибок реализации
+                  дизайн-макета из Figma, работа со структурой сайта и метатегами,
+                  внедрение микроразметки.
+                </dd>
+                <dt>Результат</dt>
+                <dd>
+                  выявлены технические и визуальные недостатки реализации сайта,
+                  улучшены поисковые настройки и структурирование данных для
+                  поисковых систем.
+                </dd>
+              </dl>
+              <div class="case-tags" role="group" aria-label="Услуги в проекте">
+                <a href="#/services#site-audit">Техаудит</a>
+                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block contact home-contact">
+        <div class="wrap" data-final-contact></div>
+      </section>
+    </template>
+
+    <template
+      data-route="/about"
+      data-title="Обо мне — Владимир Глушич | ДИНАСТИЯ"
+      data-description="Владимир Глушич, веб-разработчик и специалист по маркетингу. Резюме, GitHub и рассказ о том, как ДИНАСТИЯ объединяет разработку и продвижение."
+    >
+      <section class="block hero about-intro">
+        <div class="wrap">
+          <div class="about-intro-copy">
+            <h1>Обо мне</h1>
+            <p>
+              Я Владимир Глушич, веб-разработчик и специалист по маркетингу.
+              Создал «ДИНАСТИЮ», чтобы объединить эти два направления.
+            </p>
+            <p>
+              Разрабатываю сайты, веб-приложения, Telegram-ботов и интеграции.
+              Занимаюсь SEO и веду проекты от обсуждения задачи до запуска и
+              поддержки.
+            </p>
+            <div
+              class="actions"
+              id="contact"
+              tabindex="-1"
+              role="group"
+              aria-label="Резюме и контакты"
+            >
+              <a class="button button-secondary" href="../files/resume.pdf"
+                >Посмотреть резюме</a
+              >
+              <a
+                class="button button-secondary"
+                href="../files/resume.pdf"
+                download
+                >Скачать резюме</a
+              >
+              <a class="button button-secondary" href="https://github.com/vlglux"
+                >GitHub</a
+              >
+              <a class="button" href="https://t.me/olegovichvl"
+                >Написать в Telegram</a
+              >
+            </div>
+          </div>
+          <img
+            class="about-portrait"
+            src="../images/photo.jpg"
+            alt="Портрет Владимира Глушича"
+            width="852"
+            height="852"
+          />
+        </div>
+      </section>
+      <section class="block">
+        <div class="wrap">
+          <h2>Агентство ДИНАСТИЯ</h2>
+          <div>
+            <h3>Идея</h3>
+            <p>
+              На рынке разработка и маркетинг часто существуют по отдельности.
+              Даже дорогому и навороченному сайту или приложению с десятками
+              функций нужно продвижение, и потенциал для него стоит закладывать
+              ещё на этапе разработки. Хороший маркетинг, в свою очередь,
+              работает лучше, когда у него есть сильная техническая база.
+              Поэтому эти два направления должны идти в симбиозе с самого
+              начала. Технические решения должны учитывать коммерческие цели, а
+              маркетинговые — возможности продукта.
+            </p>
+          </div>
+          <div>
+            <h3>Предложение</h3>
+            <p>
+              В ДИНАСТИИ мы объединили эти направления. Я лично веду проект и
+              подключаю разработчиков, дизайнеров и специалистов по
+              интернет-маркетингу в зависимости от задачи. При создании
+              приложения или сайта я учитываю, как его будем продвигать. Если
+              задача маркетинговая, оцениваю, какие технические доработки
+              помогут её решить, и обсуждаю их с вами.
+            </p>
+          </div>
+          <div>
+            <h3>Наша и Ваша выгода</h3>
+            <p>
+              Для нас это возможность продолжить работу, когда у вас появятся
+              новые задачи. Для вас — возможность учесть продвижение уже при
+              разработке и при необходимости доработать сайт по итогам рекламы.
+            </p>
+          </div>
+          <p>
+            Бизнесу не нужно выбирать между сильной технической реализацией и
+            эффективным маркетингом. Максимальную ценность создаёт их грамотное
+            сочетание.
+          </p>
+          <p><strong>Технологии × Маркетинг = Результат.</strong></p>
+          <div class="actions">
+            <a href="#/services">Услуги и цены</a>
+            <a href="#/projects">Мои проекты</a>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template data-route="/404" data-title="Страница не найдена | ДИНАСТИЯ">
+      <section class="block hero">
+        <div class="wrap">
+          <h1>Страница не найдена</h1>
+          <p>
+            Возможно, адрес изменился. С главной можно перейти к услугам и
+            проектам.
+          </p>
+          <div class="actions">
+            <a href="#/">На главную</a>
+            <a href="#/services">Услуги и цены</a>
+          </div>
+        </div>
+      </section>
+      <section class="block contact">
+        <div class="wrap">
+          <h2 id="contact" tabindex="-1">Обсудим вашу задачу</h2>
+          <p>Если вы искали конкретную услугу или проект, напишите мне</p>
+          <div class="actions">
+            <a class="button" href="tel:+79180813073">Позвонить</a>
+            <a class="button button-secondary" href="https://t.me/olegovichvl"
+              >Написать в Telegram</a
+            >
+            <a href="mailto:gluguxweb@gmail.com">Написать на почту</a>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="final-contact-content">
+      <div class="home-contact-copy">
+        <h2 id="contact" tabindex="-1">Хм, все ещё сомневаюсь</h2>
+        <p>
+          Есть вопросы по работе? Не знаете что конкретно вам нужно и нужно
+          ли вообще? Просто позвоните (напишите) - проведем бесплатную
+          15-минутную консультацию. Что вас что меня это ни к чему не
+          обязывает, но точно поможет разобраться
+        </p>
+        <div class="actions">
+          <a class="button" href="https://t.me/olegovichvl"
+            >Написать в Telegram</a
+          >
+          <a class="button" href="mailto:gluguxweb@gmail.com">
+            Написать на почту
+          </a>
+          <a class="button" href="tel:+79180813073">Позвонить</a>
+        </div>
+      </div>
+      <img
+        class="home-contact-photo"
+        src="../images/call-us-banner.webp"
+        width="1280"
+        height="960"
+        loading="lazy"
+        alt="Сол Гудман указывает на зрителя. Надпись «Лучше звоните нам»."
+      />
+    </template>
+
+    <template id="service-consultation">
+      <div class="service-consultation">
+        <p>Не получается определиться?<br />Бесплатная консультация</p>
+        <div class="actions">
+          <a class="button" href="tel:+79180813073">Позвонить</a>
+          <a class="button button-secondary" href="https://t.me/olegovichvl"
+            >Написать в Telegram</a
+          >
+        </div>
+      </div>
+    </template>
+
+    <script>
+      const main = document.getElementById('content');
+      const menu = document.getElementById('site-nav');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const description = document.querySelector('meta[name="description"]');
+      const serviceConsultation = document.getElementById('service-consultation');
+      const finalContact = document.getElementById('final-contact-content');
+      const pages = new Map(
+        Array.from(
+          document.querySelectorAll('template[data-route]'),
+          (page) => [page.dataset.route, page],
+        ),
+      );
+      let currentRoute;
+      let updateCaseControls;
+
+      function setMenu(open) {
+        menu.toggleAttribute('data-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.textContent = open ? 'Закрыть меню' : 'Открыть меню';
+      }
+
+      function selectServiceTable(group, tableId) {
+        for (const input of group.querySelectorAll('[data-service-mode]')) {
+          input.checked = input.getAttribute('aria-controls') === tableId;
+        }
+        for (const table of group.querySelectorAll('[data-service-table]')) {
+          table.hidden = table.id !== tableId;
+        }
+      }
+
+      function mountPackagePreviews() {
+        for (const button of main.querySelectorAll('.package-result-toggle')) {
+          const card = button.closest('.card');
+          const result = document.getElementById(
+            button.getAttribute('aria-controls'),
+          );
+          let keepExpanded = false;
+
+          function setExpanded(expanded) {
+            result.toggleAttribute('data-collapsed', !expanded);
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? 'Свернуть' : 'Показать полностью';
+          }
+
+          card.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') setExpanded(true);
+          });
+          card.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'mouse') setExpanded(keepExpanded);
+          });
+          button.addEventListener('click', () => {
+            keepExpanded = result.hasAttribute('data-collapsed');
+            setExpanded(keepExpanded);
+          });
+          card.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+              keepExpanded = false;
+              setExpanded(false);
+            }
+          });
+        }
+      }
+
+      function mountCaseCarousel() {
+        const track = main.querySelector('.case-track');
+        if (!track) return;
+
+        const projectCards = pages.get('/projects').content.querySelectorAll('.case-card');
+        for (const projectCard of Array.from(projectCards).slice(0, 4)) {
+          const card = projectCard.cloneNode(true);
+          const projectHeading = card.querySelector('h2');
+          const heading = document.createElement('h3');
+          heading.id = projectHeading.id;
+          heading.tabIndex = projectHeading.tabIndex;
+          heading.textContent = projectHeading.textContent;
+          projectHeading.replaceWith(heading);
+          track.append(card);
+        }
+
+        const previous = main.querySelector('[data-case-step="-1"]');
+        const next = main.querySelector('[data-case-step="1"]');
+        function update() {
+          const end = track.scrollWidth - track.clientWidth;
+          previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+          next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 1));
+        }
+
+        for (const button of [previous, next]) {
+          button.addEventListener('click', () => {
+            if (button.getAttribute('aria-disabled') === 'true') return;
+
+            const start = track.firstElementChild.offsetLeft;
+            const end = track.scrollWidth - track.clientWidth;
+            const positions = Array.from(track.children, (card) =>
+              Math.min(card.offsetLeft - start, end),
+            );
+            const left =
+              button === next
+                ? positions.find((position) => position > track.scrollLeft + 1)
+                : positions.findLast((position) => position < track.scrollLeft - 1);
+            if (left !== undefined) track.scrollTo({ left });
+          });
+        }
+        track.addEventListener('scroll', update, { passive: true });
+        update();
+        return update;
+      }
+
+      function showRoute(focusContent = false) {
+        // The fragment carries both the prototype path and its optional section ID.
+        const [path, sectionId] = location.hash.slice(1).split('#', 2);
+        const route = pages.has(path || '/') ? path || '/' : '/404';
+
+        if (currentRoute !== route) {
+          const page = pages.get(route);
+          main.replaceChildren(page.content.cloneNode(true));
+          mountPackagePreviews();
+          updateCaseControls = mountCaseCarousel();
+          main
+            .querySelector('[data-final-contact]')
+            ?.prepend(finalContact.content.cloneNode(true));
+          for (const category of main.querySelectorAll('[data-consultation]')) {
+            category.append(serviceConsultation.content.cloneNode(true));
+          }
+          document.title = page.dataset.title;
+          description.content = page.dataset.description ?? '';
+
+          for (const contactLink of document.querySelectorAll(
+            '[data-contact]',
+          )) {
+            contactLink.href = '#' + route + '#contact';
+          }
+          for (const navLink of document.querySelectorAll('.site-nav a')) {
+            if (navLink.getAttribute('href') === '#' + route) {
+              navLink.setAttribute('aria-current', 'page');
+            } else {
+              navLink.removeAttribute('aria-current');
+            }
+          }
+          currentRoute = route;
+        }
+
+        const section = sectionId ? document.getElementById(sectionId) : null;
+        const destination = main.contains(section)
+          ? section
+          : main.querySelector('h1');
+        if (destination === section) {
+          const serviceTable = section.closest('[data-service-table]');
+          if (serviceTable) {
+            selectServiceTable(
+              serviceTable.closest('[data-service-period]'),
+              serviceTable.id,
+            );
+          }
+          destination.scrollIntoView();
+        } else {
+          window.scrollTo(0, 0);
+        }
+        if (focusContent) {
+          destination.tabIndex = -1;
+          destination.focus({ preventScroll: true });
+        }
+      }
+
+      menuToggle.addEventListener('click', () =>
+        setMenu(!menu.hasAttribute('data-open')),
+      );
+      main.addEventListener('change', ({ target }) => {
+        if (target.matches('[data-service-mode]')) {
+          selectServiceTable(
+            target.closest('[data-service-period]'),
+            target.getAttribute('aria-controls'),
+          );
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.hasAttribute('data-open')) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        const routeLink = event.target.closest('a[href^="#/"]');
+        if (routeLink) {
+          setMenu(false);
+          if (routeLink.getAttribute('href') === location.hash) {
+            event.preventDefault();
+            showRoute(true);
+          }
+        }
+      });
+      window.addEventListener('hashchange', () => {
+        setMenu(false);
+        showRoute(true);
+      });
+      window.addEventListener('resize', () => updateCaseControls?.());
+      showRoute();
+    </script>
+  </body>
+</html>
