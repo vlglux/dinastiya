@@ -283,6 +283,26 @@
       .hero p {
         font-size: 1.06rem;
       }
+      .contact-directory {
+        max-width: 42rem;
+        font-style: normal;
+      }
+      .contact-directory dl {
+        margin: 0;
+      }
+      .contact-directory dl > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 0.25rem 1rem;
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .contact-directory dt {
+        font-weight: 700;
+      }
+      .contact-directory dd {
+        margin: 0;
+      }
       .about-intro > .wrap {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         gap: clamp(1rem, 4vw, 3rem);
@@ -431,9 +451,60 @@
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
         gap: 0.85rem;
       }
+      .work-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .advantages-composition {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .advantages-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 0.25rem;
+      }
+
+      @media (min-width: 64rem) {
+        .advantages-composition {
+          position: relative;
+          overflow: hidden;
+          padding: clamp(17rem, 30vw, 26rem) 1rem 1rem;
+          border-radius: 0.25rem;
+        }
+
+        .advantages-photo {
+          position: absolute;
+          inset: 0;
+          height: 100%;
+          object-position: center top;
+        }
+
+        .advantages-composition .cards {
+          position: relative;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .advantages-composition .card {
+          background: #fff;
+        }
+      }
+
+      @media (max-width: 30rem) {
+        .advantages-photo {
+          aspect-ratio: 1;
+        }
+      }
 
       .case-carousel-header,
-      .case-controls {
+      .case-controls,
+      .pricing-carousel-controls {
         display: flex;
         align-items: center;
         gap: 0.5rem;
@@ -444,7 +515,8 @@
         justify-content: space-between;
       }
 
-      .case-controls button {
+      .case-controls button,
+      .pricing-carousel-controls button {
         min-width: 2.75rem;
         min-height: 2.75rem;
         border: 1px solid var(--line);
@@ -455,26 +527,33 @@
         cursor: pointer;
       }
 
-      .case-controls button[aria-disabled='true'] {
+      .case-controls button[aria-disabled='true'],
+      .pricing-carousel-controls button[aria-disabled='true'] {
         color: var(--muted);
         background: #fff;
         cursor: default;
       }
 
-      .case-track {
+      .case-track,
+      .pricing-offer-track {
         display: grid;
         grid-auto-flow: column;
-        grid-auto-columns: min(92%, 46rem);
         gap: 0.85rem;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
       }
 
-      .case-track:focus-visible {
+      .case-track {
+        grid-auto-columns: min(92%, 46rem);
+      }
+
+      .case-track:focus-visible,
+      .pricing-offer-track:focus-visible {
         outline-offset: -3px;
       }
 
-      .case-track .card {
+      .case-track .card,
+      .pricing-offer-track .card {
         scroll-snap-align: start;
       }
 
@@ -601,6 +680,20 @@
         list-style: none;
       }
 
+      .pricing-carousel {
+        display: grid;
+        gap: 0.5rem;
+        min-width: 0;
+      }
+
+      .pricing-offer-track {
+        grid-auto-columns: 100%;
+      }
+
+      .pricing-carousel-controls {
+        justify-content: flex-end;
+      }
+
       .pricing-offer {
         padding: clamp(1rem, 2.2vw, 1.75rem);
         background: var(--ink);
@@ -615,10 +708,12 @@
 
       .pricing-offer a {
         justify-self: start;
+      }
+      .pricing-offer a:not(.button) {
         color: inherit;
       }
       .pricing-offer a:focus-visible {
-        outline-color: currentColor;
+        outline-color: #fff;
       }
 
       .home-contact > .wrap {
@@ -705,6 +800,9 @@
       }
 
       @media (max-width: 48rem) {
+        .work-steps {
+          grid-template-columns: minmax(0, 1fr);
+        }
         .about-intro > .wrap {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -816,6 +914,9 @@
       }
 
       @media (max-width: 40rem) {
+        .contact-directory dl > div {
+          grid-template-columns: minmax(0, 1fr);
+        }
         .footer-inner {
           gap: 1rem;
           padding-block: 1.25rem;
@@ -931,7 +1032,7 @@
           <a href="#/services">Услуги и цены</a>
           <a href="#/projects">Кейсы</a>
           <a href="#/about">Обо мне</a>
-          <a data-contact href="#/#contact">Контакты</a>
+          <a href="#/contacts">Контакты</a>
         </nav>
         <a class="button header-cta" href="tel:+79180813073">Позвонить</a>
       </div>
@@ -971,11 +1072,11 @@
           <div class="footer-column">
             <p>Берут чаще всего</p>
             <ul role="list">
-              <li><a href="#/services#technical">Разработка на заказ</a></li>
+              <li><a href="#/services#web-apps">Разработка веб-приложений</a></li>
               <li><a href="#/services#seo-promotion">SEO-продвижение</a></li>
-              <li><a href="#/services#telegram-bot">ТГ-боты</a></li>
+              <li><a href="#/services#telegram-bot">Telegram-бот для бизнеса</a></li>
               <li><a href="#/services#corporate-site">Корпоративный сайт</a></li>
-              <li><a href="#/services#direct-management">Ведение Директа</a></li>
+              <li><a href="#/services#direct-management">Контекст (Яндекс Директ)</a></li>
               <li><a href="#/services#web-design">Веб-дизайн</a></li>
             </ul>
           </div>
@@ -986,6 +1087,7 @@
                 <li><a href="tel:+79180813073">+7 918 081-30-73</a></li>
                 <li><a href="https://t.me/olegovichvl">@olegovichvl</a></li>
                 <li><a href="mailto:gluguxweb@gmail.com">gluguxweb@gmail.com</a></li>
+                <li><a href="#/contacts">Все контакты</a></li>
               </ul>
             </address>
           </div>
@@ -1200,6 +1302,10 @@
           <div class="actions">
             <a href="#/services#packages">Подробнее о пакетах</a>
           </div>
+          <div class="actions">
+            <span>Что-то понравилось?</span>
+            <a class="button" href="tel:+79180813073" aria-label="Го обсудим — позвонить Владимиру">Го обсудим</a>
+          </div>
         </div>
       </section>
       <section class="block">
@@ -1221,19 +1327,17 @@
           </div>
           <div class="cards">
             <div class="card">
-              <h3>
-                <a href="#/services#web">Сайты</a>
-              </h3>
+              <h3><a href="#/services#technical">Разработка</a></h3>
               <p>
-                Лендинги, корпоративные сайты, каталоги и интернет-магазины.
-                Доработка, диагностика и поддержка.
+                Веб- и мобильные приложения, внутренние сервисы, виджеты,
+                доработки и сопровождение.
               </p>
             </div>
             <div class="card">
-              <h3><a href="#/services#marketing">Маркетинг</a></h3>
+              <h3><a href="#/services#advertising">Реклама</a></h3>
               <p>
-                SEO, видимость в ИИ-поиске, карточки на картах, email-рассылки,
-                тексты и статьи.
+                Контекстная реклама в Яндекс Директе, таргет во ВКонтакте,
+                посевы в Telegram и во ВКонтакте.
               </p>
             </div>
           </div>
@@ -1248,19 +1352,21 @@
               </p>
             </div>
             <div class="card">
-              <h3><a href="#/services#advertising">Реклама</a></h3>
+              <h3><a href="#/services#marketing">Маркетинг</a></h3>
               <p>
-                Контекстная реклама в Яндекс Директе, таргет во ВКонтакте,
-                посевы в Telegram и во ВКонтакте.
+                SEO, видимость в ИИ-поиске, карточки на картах, email-рассылки,
+                тексты и статьи.
               </p>
             </div>
           </div>
           <div class="cards">
             <div class="card">
-              <h3><a href="#/services#technical">Разработка</a></h3>
+              <h3>
+                <a href="#/services#web">Сайты</a>
+              </h3>
               <p>
-                Веб- и мобильные приложения, внутренние сервисы, виджеты,
-                доработки и сопровождение.
+                Лендинги, корпоративные сайты, каталоги и интернет-магазины.
+                Доработка, диагностика и поддержка.
               </p>
             </div>
             <div class="card">
@@ -1303,51 +1409,110 @@
               <a class="button" href="tel:+79180813073">уточнить детали</a>
             </div>
           </div>
-          <article
-            class="card pricing-offer"
-            aria-labelledby="pricing-offer-title"
-          >
-            <h3 id="pricing-offer-title">Брат, ничего нет, нужны заявки</h3>
-            <p class="pricing-offer-total">45 000 ₽ за пакет</p>
-            <p>
-              Лендинг, карточки компании в Яндекс Картах и 2ГИС, CRM для
-              обработки заявок, базовую SEO-оптимизацию и настроенную Яндекс
-              Метрику.
-            </p>
-            <a href="#/services#quick-start">Подробнее о пакете</a>
-          </article>
+          <div class="pricing-carousel">
+            <div
+              class="pricing-offer-track"
+              id="pricing-offer-track"
+              role="group"
+              aria-label="Карусель объявлений"
+              tabindex="0"
+            >
+              <article
+                class="card pricing-offer"
+                aria-labelledby="shovel-ai-title"
+              >
+                <h3 id="shovel-ai-title">shovel ai</h3>
+                <p>
+                  AI-чат для бизнеса, который можно будет подключить к своему
+                  сайту.
+                </p>
+                <p>Планируемая стоимость</p>
+                <p class="pricing-offer-total">1 000 ₽/мес.</p>
+                <p>Скоро запуск</p>
+                <a class="button button-secondary" href="https://t.me/olegovichvl"
+                  >Узнать подробнее</a
+                >
+              </article>
+              <article
+                class="card pricing-offer"
+                aria-labelledby="pricing-offer-title"
+              >
+                <h3 id="pricing-offer-title">Брат, ничего нет, нужны заявки</h3>
+                <p class="pricing-offer-total">45 000 ₽ за пакет</p>
+                <p>
+                  Лендинг, карточки компании в Яндекс Картах и 2ГИС, CRM для
+                  обработки заявок, базовую SEO-оптимизацию и настроенную Яндекс
+                  Метрику.
+                </p>
+                <a href="#/services#quick-start">Подробнее о пакете</a>
+              </article>
+            </div>
+            <div class="pricing-carousel-controls">
+              <button
+                type="button"
+                aria-label="Предыдущее объявление"
+                aria-controls="pricing-offer-track"
+                aria-disabled="true"
+                data-pricing-step="-1"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Следующее объявление"
+                aria-controls="pricing-offer-track"
+                data-pricing-step="1"
+              >
+                →
+              </button>
+            </div>
+          </div>
         </div>
       </section>
-      <section class="block">
+      <section class="block" aria-labelledby="home-advantages-heading">
         <div class="wrap">
-          <h2>Так а почему заказать именно у них?</h2>
-          <div class="cards">
-            <div class="card">
-              <h3>Мы красивее</h3>
-              <p>
-                Эффективность сайта зависит как от качества технической
-                реализации, так и от грамотного маркетинга. Я объединяю эти
-                направления, чтобы учитывать коммерческие цели бизнеса уже на
-                этапе разработки.
-              </p>
+          <h2 id="home-advantages-heading">Так а почему заказать именно у них?</h2>
+          <div class="advantages-composition">
+            <img
+              class="advantages-photo"
+              src="../images/homelander-advantages.webp"
+              width="1280"
+              height="720"
+              loading="lazy"
+              alt="Хоумлендер из сериала «Пацаны» с разведёнными руками."
+            />
+            <div class="cards">
+              <div class="card">
+                <h3>Мы сильнее</h3>
+                <p>
+                  Эффективность сайта зависит как от качества технической
+                  реализации, так и от грамотного маркетинга. Я объединяю эти
+                  направления, чтобы учитывать коммерческие цели бизнеса уже на
+                  этапе разработки.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Мы умнее</h3>
+                <p>
+                  Вам необязательно знать, какой сайт, функционал или способ
+                  продвижения необходим вашему бизнесу. Я анализирую задачу,
+                  подбираю подходящие инструменты и определяю целесообразность их
+                  внедрения.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Мы лучше</h3>
+                <p>
+                  Прямое взаимодействие, оптимизация рабочих процессов и
+                  привлечение специалистов только при необходимости позволяют мне
+                  сохранять конкурентные цены и оперативно реализовывать проекты.
+                </p>
+              </div>
             </div>
-            <div class="card">
-              <h3>Мы умнее</h3>
-              <p>
-                Вам необязательно знать, какой сайт, функционал или способ
-                продвижения необходим вашему бизнесу. Я анализирую задачу,
-                подбираю подходящие инструменты и определяю целесообразность их
-                внедрения.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Мы лучше</h3>
-              <p>
-                Прямое взаимодействие, оптимизация рабочих процессов и
-                привлечение специалистов только при необходимости позволяют мне
-                сохранять конкурентные цены и оперативно реализовывать проекты.
-              </p>
-            </div>
+          </div>
+          <div class="actions">
+            <span>Ахахаха, ладно убедили</span>
+            <a class="button" href="tel:+79180813073">позвонить</a>
           </div>
         </div>
       </section>
@@ -1425,16 +1590,16 @@
           <nav class="jump-links" aria-label="Разделы каталога">
             <a href="#/services#technical">Разработка</a>
             <a href="#/services#web">Сайты</a>
-            <a href="#/services#seo-optimization">SEO</a>
+            <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
             <a href="#/services#automation">Автоматизация</a>
             <a href="#/services#marketing">Маркетинг</a>
             <a href="#/services#advertising">Реклама</a>
-            <a href="#/services#vk-ads">Таргет</a>
-            <a href="#/services#yandex-direct">Директ</a>
+            <a href="#/services#vk-ads">Таргетированная реклама</a>
+            <a href="#/services#yandex-direct">Контекстная реклама</a>
             <a href="#/services#design">Дизайн</a>
-            <a href="#/services#email-newsletters">Рассылки</a>
-            <a href="#/services#telegram-bot">ТГ Боты</a>
-            <a href="#/services#company-listings">Карточки компаний</a>
+            <a href="#/services#email-newsletters">Настройка email-рассылок</a>
+            <a href="#/services#telegram-bot">Telegram-бот для бизнеса</a>
+            <a href="#/services#company-listings">Карточки на картах</a>
             <a href="#/services#site-audit">Диагностика сайта</a>
           </nav>
         </div>
@@ -1955,7 +2120,7 @@
                 <td role="cell" data-label="Формат">ежемесячно</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">Контент-маркетинг</th>
+                <th id="content-marketing" tabindex="-1" scope="row" role="rowheader">Контент-маркетинг</th>
                 <td role="cell" data-label="Что входит">
                   Выпуск статей, постов с согласованной периодичностью.
                   Профессиональная редактура.
@@ -1983,7 +2148,7 @@
             </thead>
             <tbody role="rowgroup">
               <tr role="row">
-                <th scope="row" role="rowheader">Разработка веб-приложений</th>
+                <th id="web-apps" tabindex="-1" scope="row" role="rowheader">Разработка веб-приложений</th>
                 <td role="cell" data-label="Что входит">
                   Сервис, платформа, кабинеты клиентов, партнёров и сотрудников
                 </td>
@@ -2004,7 +2169,7 @@
                 <td role="cell" data-label="Стоимость">По объёму работ</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">Виджеты</th>
+                <th id="widgets" tabindex="-1" scope="row" role="rowheader">Виджеты</th>
                 <td role="cell" data-label="Что входит">
                   Расчёт стоимости, подбор по параметрам, пошаговые формы и опросы,
                   Калькуляторы, подборщики и квизы
@@ -2406,8 +2571,8 @@
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
                 <a href="#/services#seo-promotion">SEO-продвижение</a>
-                <a href="#/services#marketing">Структура сайта</a>
-                <a href="#/services#seo-content">SEO-контент</a>
+                <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
+                <a href="#/services#content-marketing">Контент-маркетинг</a>
               </div>
             </article>
             <article class="card case-card">
@@ -2434,9 +2599,9 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#telegram-bot">ТГ-боты</a>
-                <a href="#/services#service-integration">Интеграции</a>
-                <a href="#/services#technical">Разработка на заказ</a>
+                <a href="#/services#telegram-bot">Telegram-бот для бизнеса</a>
+                <a href="#/services#service-integration">Интеграция сервисов</a>
+                <a href="#/services#widgets">Виджеты</a>
                 <a href="#/services#site-fixes">Доработки сайта</a>
               </div>
             </article>
@@ -2460,10 +2625,10 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#corporate-site">Сайт компании</a>
+                <a href="#/services#corporate-site">Корпоративный сайт</a>
                 <a href="#/services#online-store">Интернет-магазин</a>
-                <a href="#/services#web-design">Дизайн</a>
-                <a href="#/services#service-integration">Интеграции</a>
+                <a href="#/services#web-design">Веб-дизайн</a>
+                <a href="#/services#service-integration">Интеграция сервисов</a>
                 <a href="#/services#company-listings">Карточки на картах</a>
               </div>
             </article>
@@ -2493,10 +2658,10 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#site-audit">Техаудит</a>
-                <a href="#/services#seo-optimization">SEO-оптимизация</a>
-                <a href="#/services#service-integration">Интеграции</a>
-                <a href="#/services#direct-management">Ведение Директа</a>
+                <a href="#/services#site-audit">Диагностика сайта</a>
+                <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
+                <a href="#/services#service-integration">Интеграция сервисов</a>
+                <a href="#/services#direct-management">Контекст (Яндекс Директ)</a>
               </div>
             </article>
             <article class="card case-card">
@@ -2517,9 +2682,9 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#web">Разработка сайтов</a>
-                <a href="#/services#web-design">Дизайн</a>
-                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+                <a href="#/services#web">Сайты</a>
+                <a href="#/services#web-design">Веб-дизайн</a>
+                <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
               </div>
             </article>
             <article class="card case-card">
@@ -2546,9 +2711,9 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#web-design">Дизайн</a>
-                <a href="#/services#technical">Разработка на заказ</a>
-                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+                <a href="#/services#web-design">Веб-дизайн</a>
+                <a href="#/services#widgets">Виджеты</a>
+                <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
                 <a href="#/services#site-support">Поддержка сайта</a>
               </div>
             </article>
@@ -2580,8 +2745,8 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#technical">Разработка на заказ</a>
-                <a href="#/services#web-design">Дизайн</a>
+                <a href="#/services#web-apps">Разработка веб-приложений</a>
+                <a href="#/services#design">Дизайн</a>
               </div>
             </article>
             <article class="card case-card">
@@ -2608,9 +2773,8 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#site-audit">Техаудит</a>
-                <a href="#/services#seo-optimization">SEO-оптимизация</a>
-                <a href="#/services#marketing">Структура сайта</a>
+                <a href="#/services#site-audit">Диагностика сайта</a>
+                <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
               </div>
             </article>
             <article class="card case-card">
@@ -2637,8 +2801,8 @@
                 </dd>
               </dl>
               <div class="case-tags" role="group" aria-label="Услуги в проекте">
-                <a href="#/services#site-audit">Техаудит</a>
-                <a href="#/services#seo-optimization">SEO-оптимизация</a>
+                <a href="#/services#site-audit">Диагностика сайта</a>
+                <a href="#/services#seo-optimization">SEO-аудит и оптимизация</a>
               </div>
             </article>
           </div>
@@ -2674,13 +2838,14 @@
               role="group"
               aria-label="Резюме и контакты"
             >
-              <a class="button button-secondary" href="../files/resume.pdf"
+              <a class="button button-secondary" href="https://vlglux.github.io/resume/"
                 >Посмотреть резюме</a
               >
               <a
                 class="button button-secondary"
                 href="../files/resume.pdf"
-                download
+                download="resume.pdf"
+                data-resume-download
                 >Скачать резюме</a
               >
               <a class="button button-secondary" href="https://github.com/vlglux"
@@ -2746,6 +2911,84 @@
             <a href="#/projects">Мои проекты</a>
           </div>
         </div>
+      </section>
+    </template>
+
+    <template
+      data-route="/contacts"
+      data-title="Контакты — Владимир Глушич | ДИНАСТИЯ"
+      data-description="Телефон, Telegram, WhatsApp, почта и GitHub Владимира Глушича. Свяжитесь с ДИНАСТИЕЙ или запишитесь на бесплатную 15-минутную консультацию."
+    >
+      <section class="block hero">
+        <div class="wrap">
+          <h1>Контакты</h1>
+          <address class="contact-directory">
+            <dl>
+              <div>
+                <dt>Телефон</dt>
+                <dd>
+                  <a href="tel:+79180813073" aria-label="Позвонить по номеру +7 918 081-30-73">
+                    +7 918 081-30-73
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Telegram</dt>
+                <dd><a href="https://t.me/olegovichvl">@olegovichvl</a></dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  <a href="https://wa.me/79180813073" aria-label="Написать в WhatsApp на номер +7 918 081-30-73">
+                    +7 918 081-30-73
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Почта</dt>
+                <dd><a href="mailto:gluguxweb@gmail.com">gluguxweb@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/vlglux">vlglux</a></dd>
+              </div>
+            </dl>
+          </address>
+        </div>
+      </section>
+      <section class="block" aria-labelledby="work-process">
+        <div class="wrap">
+          <h2 id="work-process">Окей, а что дальше?</h2>
+          <ol class="cards work-steps" role="list">
+            <li class="card">
+              <h3>01. Знакомство и консультация</h3>
+              <p>Обсуждение бизнеса, задач и целей.</p>
+            </li>
+            <li class="card">
+              <h3>02. Бриф</h3>
+              <p>Уточнение требований, сбор информации и материалов.</p>
+            </li>
+            <li class="card">
+              <h3>03. Подбор решения</h3>
+              <p>Выбор инструментов, согласование объёма, стоимости и сроков работ.</p>
+            </li>
+            <li class="card">
+              <h3>04. Реализация</h3>
+              <p>Выполнение работ, промежуточные согласования.</p>
+            </li>
+            <li class="card">
+              <h3>05. Сдача проекта</h3>
+              <p>Проверка результата, финальные правки, передача проекта.</p>
+            </li>
+            <li class="card">
+              <h3>06. Дальнейшее развитие</h3>
+              <p>Поддержка, продвижение и масштабирование.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="block contact home-contact">
+        <div class="wrap" data-final-contact></div>
       </section>
     </template>
 
@@ -2834,6 +3077,7 @@
       );
       let currentRoute;
       let updateCaseControls;
+      let updatePricingControls;
 
       function setMenu(open) {
         menu.toggleAttribute('data-open', open);
@@ -2899,8 +3143,14 @@
           track.append(card);
         }
 
-        const previous = main.querySelector('[data-case-step="-1"]');
-        const next = main.querySelector('[data-case-step="1"]');
+        return mountCarouselControls(
+          track,
+          main.querySelector('[data-case-step="-1"]'),
+          main.querySelector('[data-case-step="1"]'),
+        );
+      }
+
+      function mountCarouselControls(track, previous, next) {
         function update() {
           const end = track.scrollWidth - track.clientWidth;
           previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
@@ -2938,6 +3188,14 @@
           main.replaceChildren(page.content.cloneNode(true));
           mountPackagePreviews();
           updateCaseControls = mountCaseCarousel();
+          const pricingTrack = main.querySelector('.pricing-offer-track');
+          updatePricingControls = pricingTrack
+            ? mountCarouselControls(
+                pricingTrack,
+                main.querySelector('[data-pricing-step="-1"]'),
+                main.querySelector('[data-pricing-step="1"]'),
+              )
+            : undefined;
           main
             .querySelector('[data-final-contact]')
             ?.prepend(finalContact.content.cloneNode(true));
@@ -2947,11 +3205,6 @@
           document.title = page.dataset.title;
           description.content = page.dataset.description ?? '';
 
-          for (const contactLink of document.querySelectorAll(
-            '[data-contact]',
-          )) {
-            contactLink.href = '#' + route + '#contact';
-          }
           for (const navLink of document.querySelectorAll('.site-nav a')) {
             if (navLink.getAttribute('href') === '#' + route) {
               navLink.setAttribute('aria-current', 'page');
@@ -3023,8 +3276,29 @@
         setMenu(false);
         showRoute(true);
       });
-      window.addEventListener('resize', () => updateCaseControls?.());
-      showRoute();
+      window.addEventListener('resize', () => {
+        updateCaseControls?.();
+        updatePricingControls?.();
+      });
+
+      // Chrome can open a neighboring PDF instead of downloading it on file://.
+      if (location.protocol === 'file:') {
+        const resumeSource = document.createElement('script');
+        resumeSource.src = '../files/resume-download.js';
+        resumeSource.addEventListener('load', () => {
+          const templateLink = pages
+            .get('/about')
+            .content.querySelector('[data-resume-download]');
+          templateLink.href = window.localResumeDownloadUrl;
+          const mountedLink = main.querySelector('[data-resume-download]');
+          if (mountedLink) mountedLink.href = window.localResumeDownloadUrl;
+          showRoute();
+        });
+        resumeSource.addEventListener('error', () => showRoute());
+        document.head.append(resumeSource);
+      } else {
+        showRoute();
+      }
     </script>
   </body>
 </html>
