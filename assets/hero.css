@@ -1,0 +1,198 @@
+/* Композиция А5 «Живой рельеф». */
+.actions, .actions a, .bottom, .tags { display: flex; align-items: center }
+.hero { font: 650 clamp(17px, 1.4vw, 26px)/1.3 Manrope, sans-serif }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - var(--bar));
+  padding: clamp(14px, 4.6svh, 58px) var(--edge) 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  align-items: center;
+  grid-template-columns: 100%;
+}
+h1 svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: currentColor;
+  font: 870 183px Unbounded, sans-serif;
+  letter-spacing: -.018em;
+}
+.subtitle {
+  font: 780 clamp(28px, min(3.65vw, 6.35svh), 84px)/1.12 Manrope, sans-serif;
+  letter-spacing: -.04em;
+  margin: .55svh auto .8svh;
+  text-align: center;
+  text-wrap: balance;
+}
+.tags {
+  position: relative;
+  justify-content: space-between;
+  isolation: isolate;
+  min-height: 158px;
+  height: 100%;
+}
+.tags div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: 750 3.04vw/1.2 Manrope, sans-serif;
+  letter-spacing: -.04em;
+  gap: min(.45vw, .85svh);
+}
+.tags div:last-of-type { align-items: flex-end }
+.tags a {
+  display: flex;
+  align-items: center;
+  gap: .78vw;
+  position: relative;
+  padding-block: min(.42vw, .8svh);
+  border-bottom: 1px solid #ffffff47;
+  text-shadow: 0 2px 5px #080808;
+}
+.tags a::after {
+  content: "";
+  width: .52em;
+  height: .52em;
+  background: var(--accent);
+  mask: var(--arrow);
+}
+.tags a::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.tags div:last-of-type a::before { transform-origin: right }
+.tags a:is(:hover,:focus-visible)::before { transform: scaleX(1) }
+.tags a:is(:hover,:focus-visible)::after { transform: translate(10%, -10%) }
+.tags a:focus-visible, .bottom a:focus-visible { color: var(--accent) }
+.tags canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: calc(-5% - var(--edge));
+  width: calc(110% + 2 * var(--edge));
+  top: -1.1svh;
+  height: calc(100% + 3.8svh);
+}
+.actions, .actions a, .bottom { justify-content: center }
+.actions { gap: clamp(14px, 1.2vw, 28px); margin-top: .6svh; position: relative }
+.actions a {
+  min-width: 18vw;
+  height: clamp(48px, 8.1svh, 100px);
+  padding-inline: 2.5vw;
+  font-size: clamp(18px, 1.55vw, 34px);
+  font-weight: 780;
+  letter-spacing: -.025em;
+  gap: .72em;
+  border-radius: 2px;
+  border: 1px solid #999;
+}
+.actions a:first-child { background: var(--accent); border-color: var(--accent); color: #080808 }
+.actions svg { width: 1.13em; fill: currentColor }
+.actions a:is(:hover,:focus-visible) { background: #fff; color: #080808; border-color: #fff }
+.actions a:active { transform: translateY(2px) }
+.bottom {
+  padding-block: 1svh 1.65svh;
+  font-size: clamp(16px, 1.32vw, 26px);
+  letter-spacing: -.02em;
+  color: #e3e3e3;
+}
+.bottom a { display: flex; align-items: center; padding: 6px 0; gap: .7em }
+.bottom span {
+  margin: 0;
+  font-size: 0;
+  width: 20px;
+  height: 24px;
+  background: var(--accent);
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 20 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 1v21M2 14l8 8 8-8' stroke='black' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero a { transition: color .18s, background-color .18s, border-color .18s }
+  .tags a::before, .tags a::after, .bottom span { transition: transform .27s cubic-bezier(.2,.8,.2,1) }
+  .bottom a:is(:hover,:focus-visible) span { transform: translateY(4px) }
+}
+@media (max-width: 900px) {
+  .tags div { font-size: 3.1vw; gap: 8px }
+  .tags a { min-height: 44px }
+}
+.motion {
+  position: absolute;
+  bottom: 1.25svh;
+  right: var(--edge);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid #454545;
+  border-radius: 2px;
+  background: transparent;
+  color: #ddd;
+}
+.motion:hover { border-color: currentColor; color: var(--accent) }
+.motion svg { width: 16px; fill: currentColor }
+.motion[data-paused=true] .pause, .motion[data-paused=false] .play { display: none }
+@media (max-aspect-ratio: 1/1) {
+  .tags div { gap: 2svh }
+  .subtitle { margin-top: 2svh; font-size: 4.6vw }
+}
+@media (max-width: 680px) {
+  .actions { display: grid; grid-template-columns: 2fr 3fr; gap: 8px }
+  .actions a { font-size: clamp(12px, 3.65vw, 18px); padding-inline: 3px; gap: .45em }
+  .tags a { gap: .9vw }
+  .tags a::after { width: .62em; height: .62em }
+  .hero { min-height: calc(100svh - var(--bar)); padding-top: 3.2svh }
+  .subtitle { font-size: min(7.1vw, 4.5svh); max-width: 17ch; margin: 1.6svh auto .3svh }
+  .tags { min-height: 252px; align-items: end; padding-bottom: 1svh }
+  .tags div { font-size: min(4.6vw, 3.2svh); gap: 0 }
+  .tags a { min-height: 42px }
+  .tags canvas {
+    left: calc(-2% - var(--edge));
+    width: calc(104% + 2 * var(--edge));
+    height: calc(100% - 126px + .5svh);
+    top: 0;
+  }
+  .actions { margin-top: 1.5svh }
+  .actions a { height: clamp(46px, 6.6svh, 58px) }
+  .bottom { padding: 1svh 0 1.4svh; font-size: clamp(12px, 3.4vw, 16px); justify-content: start }
+  .bottom a { gap: .3em }
+  .bottom span { width: 14px }
+  .motion { width: 32px; height: 34px }
+}
+/* В широком окне сохраняем высоту букв А2 за счёт зазоров у ссылок. */
+@media (min-aspect-ratio: 2/1) {
+  .tags { min-height: 0 }
+  .tags div { gap: .3svh }
+  .tags a { padding-block: .3svh }
+}
+@media (min-aspect-ratio: 21/10) {
+  .bottom { padding-block: .6svh 1svh }
+  .bottom a { padding-block: .4svh }
+}
+@media (min-aspect-ratio: 23/10) {
+  body { --bar: 11svh }
+  .hero { padding-top: 4.4svh }
+  .tags div { font-size: min(3.04vw, 6.5svh) }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  body { --bar: max(44px, 11svh) }
+  .hero { padding-top: 2.8svh; min-height: calc(100svh - var(--bar)) }
+  .subtitle { font-size: 5.7svh; margin: .6svh auto; max-width: none }
+  .tags { min-height: 0; padding-bottom: 0; align-items: center }
+  .tags canvas { top: -1svh; height: calc(100% + 3svh) }
+  .tags div { font-size: min(3.1vw, 6.5svh); gap: 0 }
+  .tags a { min-height: 8.4svh; padding-block: 0 }
+  .actions { display: flex; margin: 0 }
+  .actions a { height: 10.5svh; font-size: 3.75svh; padding-inline: 3vw }
+  .bottom { padding: 0; justify-content: center; font-size: 3.5svh }
+  .bottom a { padding: 0; height: 9svh }
+  .bottom span { width: 3svh }
+  .motion { width: 8svh; height: 8svh; bottom: .6svh }
+}

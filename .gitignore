@@ -1,4 +1,4 @@
-# Dependencies and build output
+# Dependencies, caches and build output
 node_modules/
 dist/
 build/
@@ -10,30 +10,33 @@ coverage/
 .cache/
 *.tsbuildinfo
 
-# Local Codex skills
-/.agents/skills/
-/skills-lock.json
+# Local archive and tools
+/archive/
+/.agents/
+/.codex/
+/.impeccable/
+/.aws/
+/docs/references/
 
-# Reference materials from the resume site
-/docs/references/resume.md
-/docs/references/cv seo.pdf
-/files/resume.pdf
-/files/resume-download.js
-/images/photo.jpg
-/images/photo2.jpg
-
-# Local environment and logs
+# Local environment, secrets and temporary files
 .env
 .env.*
 !.env.example
 !.env.*.example
 *.local
 *.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.pem
+*.key
 /.vercel/
 /.netlify/
 
 # Editor and OS files
 .idea/
+.vscode/
 .DS_Store
 Thumbs.db
 Desktop.ini
