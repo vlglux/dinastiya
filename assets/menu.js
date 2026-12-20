@@ -1,5 +1,19 @@
 'use strict';
 
+function useShortPageLinks() {
+  // На этих хостах проверена выдача страниц без расширения.
+  // При открытии файлов с диска и на простых локальных серверах оставляем HTML-ссылки.
+  const hosts = ['dinastiya.layero.app', 'vlglux.github.io'];
+  if (!hosts.includes(location.hostname)) return;
+
+  for (const link of document.querySelectorAll('a[href]')) {
+    const href = link.getAttribute('href');
+    const shortHref = href.replace(/^(index|services|projects|about|contacts)\.html(?=[?#]|$)/,
+      (_, page) => page === 'index' ? './' : page);
+    if (shortHref !== href) link.setAttribute('href', shortHref);
+  }
+}
+
 function setupMenu(header) {
   const toggle = header.querySelector('.menu-toggle');
   const mobile = matchMedia('(max-width: 720px)');
@@ -41,4 +55,5 @@ function setupMenu(header) {
   observer.observe(header);
 }
 
+useShortPageLinks();
 setupMenu(document.querySelector('header'));
