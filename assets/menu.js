@@ -2,8 +2,16 @@
 
 function setupMenu(header) {
   const toggle = header.querySelector('.menu-toggle');
-  const mobile = matchMedia('(max-width: 680px)');
+  const mobile = matchMedia('(max-width: 720px)');
   const open = () => toggle.getAttribute('aria-expanded') === 'true';
+
+  function syncScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 0);
+  }
+
+  function syncHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  }
 
   function setMenu(value) {
     toggle.setAttribute('aria-expanded', String(value));
@@ -25,6 +33,12 @@ function setupMenu(header) {
   });
   mobile.addEventListener('change', () => setMenu(false));
   header.classList.add('ready');
+  syncScroll();
+  syncHeaderHeight();
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  // Резервируем высоту шапки без пересчёта смещения якорей на каждом кадре анимации.
+  const observer = new ResizeObserver(syncHeaderHeight);
+  observer.observe(header);
 }
 
 setupMenu(document.querySelector('header'));

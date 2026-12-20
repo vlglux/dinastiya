@@ -213,12 +213,73 @@ tr > :last-child { padding-right: 0 }
 }
 
 /* Автор и агентство */
-.profile { grid-template-columns: minmax(0,1fr) 41% }
-.profile p { max-width: 50ch; color: var(--muted); margin-top: 1em; font-size: 1.09em }
-.profile h1 + p { font-size: clamp(22px,2.04vw,40px); color: var(--text); font-weight: 670; line-height: 1.25; letter-spacing: -.034em }
-.about-portrait { border: 1px solid #a7bf3b; width: 100% }
-.profile-links { display: grid; grid-template-columns: auto auto; gap: 0 1.5em; margin-top: 2em; align-items: center }
-.profile-links .out { font-size: 1em; min-height: 56px; padding-block: .85em }
+.profile {
+  grid-template-columns: minmax(0, 1fr) 41%;
+  grid-template-areas:
+    "intro portrait"
+    "bio portrait"
+    "resources resources";
+  grid-template-rows: auto 1fr auto;
+  column-gap: 7%;
+  row-gap: 0;
+  align-items: start;
+}
+.profile-intro { grid-area: intro; position: relative; display: flow-root }
+.profile-doodle {
+  float: right;
+  width: clamp(60px, 7.8vw, 126px);
+  height: auto;
+  margin: -.75em calc(-13.46% + 32px) .45em .65em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.profile-doodle path { vector-effect: non-scaling-stroke }
+.profile-intro p {
+  max-width: 50ch;
+  margin-top: .9em;
+  font-size: clamp(22px, 2.04vw, 40px);
+  color: var(--text);
+  font-weight: 670;
+  line-height: 1.25;
+  letter-spacing: -.034em;
+}
+.profile-bio { grid-area: bio; margin-top: 1.25em }
+.profile-bio p { max-width: 62ch; color: var(--muted); font-size: 1.09em }
+.profile-bio p + p { margin-top: 1em }
+.about-portrait { grid-area: portrait; border: 1px solid #a7bf3b; width: 100% }
+.profile-resources {
+  grid-area: resources;
+  margin-top: clamp(24px, 1.8vw, 36px);
+  padding-top: clamp(16px, 1.1vw, 24px);
+  border-top: 1px solid var(--rule);
+}
+.profile-resources-title {
+  max-width: 60ch;
+  font-size: clamp(19px, 1.65vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -.026em;
+}
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px clamp(18px, 2.6vw, 42px);
+  margin-top: .8em;
+  align-items: stretch;
+}
+.profile-links .out {
+  font-size: 1em;
+  min-height: 56px;
+  padding-block: .85em;
+  border-top: none;
+  border-bottom: 1px solid var(--rule);
+  gap: .85em;
+}
+.profile-links .out::after { flex-shrink: 0 }
 .profile-links [download]::after { rotate: 135deg; margin-right: .22em }
 .profile-links .button { font-size: 1em; min-height: 0; padding: .85em 1em }
 .agency h2 { margin-bottom: var(--gap) }
@@ -301,8 +362,12 @@ tr > :last-child { padding-right: 0 }
   .project .case-details { display: block }
   .project .case-details dt { margin: 1em 0 .15em }
   .project .case-details dt:first-child { margin: 0 }
-  .profile { gap: 5%; grid-template-columns: minmax(0,1fr) 40%; align-items: start }
-  .profile-links { gap: 0 1em; font-size: 16px }
+  .profile {
+    column-gap: 5%;
+    grid-template-columns: minmax(0, 1fr) 40%;
+  }
+  .profile-doodle { margin-right: calc(-9.09% + 20px) }
+  .profile-links { gap: 12px 1em; font-size: 16px }
   .profile-links .out { font-size: 16px }
   .missing .button { padding-inline: .94em; font-size: 16px }
 }
@@ -337,8 +402,17 @@ tr > :last-child { padding-right: 0 }
   }
   .service-table td:nth-child(4) { font-weight: 690; color: var(--text) }
   .terms > p { margin-bottom: 1.2em }
-  .profile-links { display: flex; flex-direction: column; align-items: stretch }
-  .profile-links .button { margin-top: .8em }
+  .profile {
+    grid-template-areas:
+      "intro portrait"
+      "bio bio"
+      "resources resources";
+    grid-template-rows: auto;
+  }
+  .profile-intro { align-self: center }
+  .profile-bio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; margin-top: var(--gap) }
+  .profile-bio p + p { margin-top: 0 }
+  .profile-links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .work-steps { grid-template-columns: repeat(2, 1fr) }
   .projects-intro { gap: 5% }
   .project-index a { font-size: 17px }
@@ -352,7 +426,29 @@ tr > :last-child { padding-right: 0 }
   .error-help .more { margin: 0 }
 }
 @media (max-width: 760px) {
-  .profile, .projects-intro, .project-grid, .missing { grid-template-columns: 100%; gap: 38px }
+  .projects-intro, .project-grid, .missing { grid-template-columns: 100%; gap: 38px }
+  .profile {
+    grid-template-columns: 100%;
+    grid-template-areas:
+      "intro"
+      "portrait"
+      "bio"
+      "resources";
+    row-gap: 0;
+  }
+  .profile-intro, .profile-bio { align-self: start }
+  .profile-doodle {
+    position: absolute;
+    top: clamp(6px, 3vw, 22px);
+    right: .4em;
+    width: clamp(42px, 14.1vw, 105px);
+    margin: 0;
+    stroke-width: 2.3;
+  }
+  .about-portrait { margin-top: 1.5em }
+  .profile-bio { display: block; margin-top: 1.5em }
+  .profile-bio p + p { margin-top: 1.1em }
+  .profile-links .button { min-height: 48px }
   .profile h1 { font-size: 13.6vw }
   .projects-intro h1 { font-size: clamp(33px,9.75vw,60px); text-wrap: pretty }
   .project-index a { font-size: 19px }
@@ -385,6 +481,10 @@ tr > :last-child { padding-right: 0 }
   .missing { padding-block: 42px var(--space) }
   .missing h1 { font-size: clamp(38px,10vw,56px) }
   .error-code { font-size: 34vw }
+}
+@media (max-width: 540px) {
+  .profile-links { grid-template-columns: 1fr; gap: 0 }
+  .profile-links .button { margin-top: 1em }
 }
 @media (max-width: 700px) {
   .service-packages .sliding-carousel .slide-viewport { padding-top: 6px }

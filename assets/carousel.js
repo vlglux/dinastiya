@@ -14,13 +14,12 @@ function setupCarousel(root) {
   let touch;
 
   function fitActiveSlide() {
-    if (strip && slides[current]) {
+    if (strip && enabled() && slides[current]) {
       track.style.height = Math.ceil(slides[current].getBoundingClientRect().height) + 'px';
     }
   }
 
   if (strip) {
-    root.classList.add('sliding-carousel');
     const observer = new ResizeObserver(fitActiveSlide);
     slides.forEach(slide => observer.observe(slide));
   }
@@ -69,12 +68,13 @@ function setupCarousel(root) {
     show(targets[event.key]);
   });
   track.addEventListener('touchstart', event => {
+    if (!enabled()) return;
     touch = event.touches.length === 1 ? event.touches[0] : null;
     if (!touch) releaseDrag();
   }, {passive: true});
   if (strip) {
     track.addEventListener('touchmove', event => {
-      if (!touch || event.touches.length !== 1) return;
+      if (!enabled() || !touch || event.touches.length !== 1) return;
       const dx = event.touches[0].clientX - touch.clientX;
       const dy = event.touches[0].clientY - touch.clientY;
       if (!strip.classList.contains('dragging') && Math.abs(dx) < Math.max(10, Math.abs(dy) * 1.4)) return;
@@ -106,12 +106,27 @@ function setupCarousel(root) {
   }
   function syncCarousel() {
     if (!enabled()) {
+      if (controls.contains(document.activeElement)) track.focus({preventScroll: true});
       controls.hidden = true;
-      slides.forEach(slide => { slide.hidden = false; slide.classList.remove('enter'); });
+      root.classList.remove('sliding-carousel');
+      track.style.removeProperty('height');
+      strip?.style.removeProperty('--slide-index');
+      touch = null;
+      releaseDrag();
+      track.tabIndex = -1;
+      slides.forEach(slide => {
+        slide.hidden = false;
+        slide.inert = false;
+        slide.removeAttribute('aria-hidden');
+        slide.classList.remove('active', 'enter');
+      });
       current = -1;
       return;
     }
-    show(Math.max(0, fromHash(), current));
+    if (strip) root.classList.add('sliding-carousel');
+    track.tabIndex = 0;
+    const focusedSlide = slides.findIndex(slide => slide.contains(document.activeElement));
+    show(focusedSlide >= 0 ? focusedSlide : Math.max(0, fromHash(), current));
     controls.hidden = false;
   }
   if (mobileOnly) mobile.addEventListener('change', syncCarousel);

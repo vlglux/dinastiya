@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Владимир Глушич — веб-разработчик и маркетолог | ДИНАСТИЯ</title>
   <meta name="description" content="Владимир Глушич — основатель ДИНАСТИИ. Профессиональный опыт в веб-разработке и интернет-маркетинге, компетенции, резюме и подход к работе.">
-  <meta name="robots" content="index,">
+  <meta name="robots" content="index, follow">
   <meta property="og:title" content="А кто вообще всё это затеял? | ДИНАСТИЯ">
   <meta property="og:description" content="Немного обо мне, моём опыте и о том, как я докатился до создания собственной digital-студии.">
   <meta property="og:site_name" content="ДИНАСТИЯ">
@@ -37,32 +37,46 @@
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
   <header>
-    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню">
-      <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 7h26M1 17h26"/></svg>
-    </button>
-    <nav id="navigation" aria-label="Основная навигация">
-      <a href="index.html">Главная</a>
-      <a href="services.html">Услуги и цены</a>
-      <a href="projects.html">Кейсы</a>
-      <a href="about.html" aria-current="page">Обо мне</a>
-      <a href="contacts.html">Контакты</a>
-    </nav>
-    <a href="tel:+79180813073">+7 918 081-30-73</a>
+    <div class="header-bar">
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 7h26M1 17h26"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги и цены</a>
+        <a href="projects.html">Кейсы</a>
+        <a href="about.html" aria-current="page">Обо мне</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <a class="header-call" href="tel:+79180813073"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2H3Q1 2 2 7Q5 20 18 22Q22 23 22 20V17L16 14L13 17Q9 15 7 11L10 8Z"/></svg>+7 918 081-30-73</a>
+    </div>
   </header>
   <main id="main">
     <section class="wrap intro profile">
-      <div>
+      <div class="profile-intro">
         <h1>Обо мне</h1>
+        <svg class="profile-doodle" viewBox="0 0 160 110" aria-hidden="true">
+          <g transform="rotate(-25 80 55)">
+            <path d="M60 19C49 7 30 14 19 34C8 52 8 80 23 90C37 99 55 84 53 66C51 50 35 43 22 52Q15 57 13 65"/>
+            <path d="M79 22Q108 14 144 18Q119 42 99 90"/>
+          </g>
+        </svg>
         <p>Я Владимир Глушич, веб-разработчик и специалист по маркетингу. Создал «ДИНАСТИЮ», чтобы объединить эти два направления.</p>
-        <p>Разрабатываю сайты, веб-приложения, Telegram-ботов и интеграции. Занимаюсь SEO и веду проекты от обсуждения задачи до запуска и поддержки.</p>
-        <div class="profile-links" id="contact" tabindex="-1" role="group" aria-label="Резюме и контакты">
+      </div>
+      <img class="about-portrait" src="images/photo.jpg" alt="Портрет Владимира Глушича" width="852" height="852" fetchpriority="high">
+      <div class="profile-bio">
+        <p>За свое время успел поработать с бизнесом из разных отраслей, это и небольшие локальные компании и сетевые организации. Разрабатывал сайты, решал нестандартные технические задачи, автоматизировал процессы, занимался продвижением и сопровождением проектов.</p>
+        <p>Окончил с отличием вышку по направлению «Бизнес-информатика». Сейчас продолжаю прокачивать навыки программирования и маркетинга, изучаю возможности искусственного интеллекта и его применения в бизнесе.</p>
+      </div>
+      <div class="profile-resources" id="contact" tabindex="-1" role="group" aria-label="Резюме и контакты">
+        <p class="profile-resources-title"><strong>Кстати если интересно, то вот ещё инфа про меня</strong></p>
+        <div class="profile-links">
           <a class="out" href="https://vlglux.github.io/resume/">Посмотреть резюме</a>
           <a class="out" href="files/resume.pdf" download="resume.pdf">Скачать резюме</a>
           <a class="out" href="https://github.com/vlglux">GitHub</a>
           <a class="button" href="https://t.me/olegovichvl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 21 3Q23 2 22 6L19 20Q19 22 16 20L10 16 18 8 7 15 2 13Q0 12 2 11"/></svg>Написать в Telegram</a>
         </div>
       </div>
-      <img class="about-portrait" src="images/photo.jpg" alt="Портрет Владимира Глушича" width="852" height="852" fetchpriority="high">
     </section>
     <section class="wrap agency">
       <h2>Агентство ДИНАСТИЯ</h2>
@@ -82,20 +96,21 @@
       <div class="agency-row">
         <h3>Предложение</h3>
         <p>
-          В ДИНАСТИИ мы объединили эти направления. Я лично веду проект и
-          подключаю разработчиков, дизайнеров и специалистов по
-          интернет-маркетингу в зависимости от задачи. При создании
-          приложения или сайта я учитываю, как его будем продвигать. Если
-          задача маркетинговая, оцениваю, какие технические доработки
-          помогут её решить, и обсуждаю их с вами.
+          В ДИНАСТИИ мы объединили эти направления. Например, над задачей по
+          созданию приложения или сайта участвуют не только разработчик и
+          дизайнер, но и маркетологи, сразу закладывая хорошую базу для
+          дальнейшего продвижения. Равноценно и обратное, если задача стояла
+          чисто маркетинговая, мы смотрим, какие технические доработки могут
+          реально повлиять на трафик, предложить это заказчику, и выполнить
+          поставленную задачу.
         </p>
       </div>
       <div class="agency-row">
         <h3>Наша и Ваша выгода</h3>
         <p>
-          Для нас это возможность продолжить работу, когда у вас появятся
-          новые задачи. Для вас — возможность учесть продвижение уже при
-          разработке и при необходимости доработать сайт по итогам рекламы.
+          Для нас такой подход дает дополнительные заказы и довольную клиентскую
+          базу, а это повод обратиться к нам снова. Для вас - более эффективные
+          решения, соответственно больше заявок, все в плюсе.
         </p>
       </div>
       <div class="manifesto">

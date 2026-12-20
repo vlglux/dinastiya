@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Разработка, продвижение и ИИ-автоматизация | ДИНАСТИЯ</title>
   <meta name="description" content="Разработка цифровых решений, SEO, интернет-реклама и ИИ-автоматизация. Помогаем бизнесу привлекать клиентов и сокращать объём ручной работы.">
-  <meta name="robots" content="index,">
+  <meta name="robots" content="index, follow">
   <meta property="og:title" content="ДИНАСТИЯ — подозрительно клёвая digital-студия">
   <meta property="og:description" content="Создаём цифровые продукты, шарим за продвижение, мутим рекламу, автоматизируем с AI и без. А вчера мы…">
   <meta property="og:site_name" content="ДИНАСТИЯ">
@@ -46,17 +46,19 @@
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
   <header>
-    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню">
-      <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 7h26M1 17h26"/></svg>
-    </button>
-    <nav id="navigation" aria-label="Основная навигация">
-      <a href="#top" aria-current="page">Главная</a>
-      <a href="services.html">Услуги и цены</a>
-      <a href="projects.html">Кейсы</a>
-      <a href="about.html">Обо мне</a>
-      <a href="contacts.html">Контакты</a>
-    </nav>
-    <a href="tel:+79180813073">+7 918 081-30-73</a>
+    <div class="header-bar">
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 7h26M1 17h26"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="#top" aria-current="page">Главная</a>
+        <a href="services.html">Услуги и цены</a>
+        <a href="projects.html">Кейсы</a>
+        <a href="about.html">Обо мне</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <a class="header-call" href="tel:+79180813073"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2H3Q1 2 2 7Q5 20 18 22Q22 23 22 20V17L16 14L13 17Q9 15 7 11L10 8Z"/></svg>+7 918 081-30-73</a>
+    </div>
   </header>
   <main id="main" class="home">
     <section class="hero">
@@ -106,97 +108,98 @@
 
     <section class="section wrap" aria-labelledby="packages">
       <h2 id="packages" tabindex="-1">Ладно, и че они делаеют?</h2>
-      <p class="lead">Я собрал четыре готовых решения для распространённых задач бизнеса. У каждого пакета фиксированная стоимость и заранее определённый объём работ. Вы сразу знаете, сколько заплатите и что получите. Без неопределённых цен «от» и непредвиденных доплат.</p>
+      <p class="lead">Я собрал четыре готовых решения для бизнеса. Вы заранее знаете, что получите и сколько заплатите. Без цен «от» и неожиданных доплат</p>
       <div class="carousel package-carousel" data-mobile-only>
-        <div class="packages track" id="package-track" role="group" aria-label="Пакетные предложения" tabindex="0">
-        <article class="pack" aria-labelledby="quick-start">
-          <div class="pack-top">
-            <p class="popular">Популярное</p>
-            <h3 id="quick-start" tabindex="-1"><a class="out" href="services.html#quick-start">Брат, ничего нет, нужны заявки</a></h3>
-            <p class="amount">45 000 ₽</p>
-          </div>
-          <dl>
-            <dt>Для кого?</dt>
-            <dd>Для бизнеса, который только запускается или ещё не представлен в интернете.</dd>
-          </dl>
-          <div class="result-panel" id="quick-start-result">
-            <div>
-              <dl>
-                <dt>Что получаете?</dt>
-                <dd class="result">Лендинг, карточки компании в Яндекс Картах и 2ГИС, CRM для обработки заявок, базовую SEO-оптимизацию и настроенную Яндекс Метрику.</dd>
-              </dl>
-            </div>
-          </div>
-          <button type="button" class="expand" aria-controls="quick-start-result" aria-expanded="false" hidden>Показать полностью</button>
-        </article>
-        <article class="pack" aria-labelledby="restart">
-          <div class="pack-top">
-            <h3 id="restart" tabindex="-1"><a class="out" href="services.html#restart">Вроде всё есть, заявок нет чёта</a></h3>
-            <p class="amount">70 000 ₽</p>
-          </div>
-          <dl>
-            <dt>Для кого?</dt>
-            <dd>Для бизнеса, у которого есть сайт, но мало обращений.</dd>
-          </dl>
-          <div class="result-panel" id="restart-result">
-            <div>
-              <dl>
-                <dt>Что получаете?</dt>
-                <dd class="result">Переработку ключевой страницы сайта, исправление технических и SEO-ошибок, обновление карточек на картах, настройку аналитики и запуск рекламы в Яндекс Директе.</dd>
-              </dl>
-            </div>
-          </div>
-          <button type="button" class="expand" aria-controls="restart-result" aria-expanded="false" hidden>Показать полностью</button>
-        </article>
-        <article class="pack" aria-labelledby="audit-consultation">
-          <div class="pack-top">
-            <h3 id="audit-consultation" tabindex="-1"><a class="out" href="services.html#audit-consultation">Вы как думаете?</a></h3>
-            <p class="amount">15 000 ₽</p>
-          </div>
-          <dl>
-            <dt>Для кого?</dt>
-            <dd>Для тех, кто хочет понять, что улучшить в работе сайта и с чего начать продвижение.</dd>
-          </dl>
-          <div class="result-panel" id="audit-consultation-result">
-            <div>
-              <dl>
-                <dt>Что получаете?</dt>
-                <dd class="result">Технический и SEO-аудит сайта, небольшое маркетинговое исследование каналов трафика, соцсетей и конкурентов. По итогам — онлайн-созвон с консультацией по дальнейшему развитию.</dd>
-              </dl>
-            </div>
-          </div>
-          <button type="button" class="expand" aria-controls="audit-consultation-result" aria-expanded="false" hidden>Показать полностью</button>
-        </article>
-        <article class="pack" aria-labelledby="content-growth">
-          <div class="pack-top">
-            <h3 id="content-growth" tabindex="-1"><a class="out" href="services.html#content-growth">Я тут вообще-то по серьёзным делам</a></h3>
-            <p class="amount">100 000 ₽/мес.</p>
-          </div>
-          <dl>
-            <dt>Для кого?</dt>
-            <dd>Для бизнеса, который хочет укреплять экспертность и наращивать свой вес в интернете.</dd>
-          </dl>
-          <div class="result-panel" id="content-growth-result">
-            <div>
-              <dl>
-                <dt>Что получаете?</dt>
-                <dd class="result">Запуск блога для сайта, карт, соцсетей и других сервисов. Еженедельный выпуск статей, регулярная email-рассылка, профессиональная редактура, SEO-продвижение и техническое сопровождение.</dd>
-              </dl>
-            </div>
-          </div>
-          <button type="button" class="expand" aria-controls="content-growth-result" aria-expanded="false" hidden>Показать полностью</button>
-        </article>
-        </div>
         <div class="controls" hidden>
-          <button type="button" aria-label="Предыдущий пакет" aria-controls="package-track" data-step="-1">←</button>
-          <button type="button" aria-label="Следующий пакет" aria-controls="package-track" data-step="1">→</button>
+          <button type="button" aria-label="Предыдущий пакет" aria-controls="package-track" data-step="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12H29M19 2L29 12 19 22"/></svg></button>
+          <button type="button" aria-label="Следующий пакет" aria-controls="package-track" data-step="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12H29M19 2L29 12 19 22"/></svg></button>
           <span role="status" class="sr"></span>
+        </div>
+        <div class="track slide-viewport" id="package-track" role="group" aria-label="Пакетные предложения" tabindex="0">
+          <div class="packages slide-strip">
+            <article class="pack" tabindex="-1" aria-labelledby="quick-start">
+              <div class="pack-top">
+                <p class="popular">Популярное</p>
+                <h3 id="quick-start" tabindex="-1"><a class="out" href="services.html#quick-start">Брат, ничего нет, нужны заявки</a></h3>
+                <p class="amount">45 000 ₽</p>
+              </div>
+              <dl>
+                <dt>Для кого?</dt>
+                <dd>Для бизнеса, который только запускается или ещё не представлен в интернете.</dd>
+              </dl>
+              <div class="result-panel" id="quick-start-result">
+                <div>
+                  <dl>
+                    <dt>Что получаете?</dt>
+                    <dd class="result">Лендинг, карточки компании в Яндекс Картах и 2ГИС, CRM для обработки заявок, базовую SEO-оптимизацию и настроенную Яндекс Метрику.</dd>
+                  </dl>
+                </div>
+              </div>
+              <button type="button" class="expand" aria-controls="quick-start-result" aria-expanded="false" hidden>Показать полностью</button>
+            </article>
+            <article class="pack" tabindex="-1" aria-labelledby="restart">
+              <div class="pack-top">
+                <h3 id="restart" tabindex="-1"><a class="out" href="services.html#restart">Вроде всё есть, заявок нет чёта</a></h3>
+                <p class="amount">70 000 ₽</p>
+              </div>
+              <dl>
+                <dt>Для кого?</dt>
+                <dd>Для бизнеса, у которого есть сайт, но мало обращений.</dd>
+              </dl>
+              <div class="result-panel" id="restart-result">
+                <div>
+                  <dl>
+                    <dt>Что получаете?</dt>
+                    <dd class="result">Переработку ключевой страницы сайта, исправление технических и SEO-ошибок, обновление карточек на картах, настройку аналитики и запуск рекламы в Яндекс Директе.</dd>
+                  </dl>
+                </div>
+              </div>
+              <button type="button" class="expand" aria-controls="restart-result" aria-expanded="false" hidden>Показать полностью</button>
+            </article>
+            <article class="pack" tabindex="-1" aria-labelledby="audit-consultation">
+              <div class="pack-top">
+                <h3 id="audit-consultation" tabindex="-1"><a class="out" href="services.html#audit-consultation">Вы как думаете?</a></h3>
+                <p class="amount">15 000 ₽</p>
+              </div>
+              <dl>
+                <dt>Для кого?</dt>
+                <dd>Для тех, кто хочет понять, что улучшить в работе сайта и с чего начать продвижение.</dd>
+              </dl>
+              <div class="result-panel" id="audit-consultation-result">
+                <div>
+                  <dl>
+                    <dt>Что получаете?</dt>
+                    <dd class="result">Технический и SEO-аудит сайта, небольшое маркетинговое исследование каналов трафика, соцсетей и конкурентов. По итогам — онлайн-созвон с консультацией по дальнейшему развитию.</dd>
+                  </dl>
+                </div>
+              </div>
+              <button type="button" class="expand" aria-controls="audit-consultation-result" aria-expanded="false" hidden>Показать полностью</button>
+            </article>
+            <article class="pack" tabindex="-1" aria-labelledby="content-growth">
+              <div class="pack-top">
+                <h3 id="content-growth" tabindex="-1"><a class="out" href="services.html#content-growth">Я тут вообще-то по серьёзным делам</a></h3>
+                <p class="amount">100 000 ₽/мес.</p>
+              </div>
+              <dl>
+                <dt>Для кого?</dt>
+                <dd>Для бизнеса, который хочет укреплять экспертность и наращивать свой вес в интернете.</dd>
+              </dl>
+              <div class="result-panel" id="content-growth-result">
+                <div>
+                  <dl>
+                    <dt>Что получаете?</dt>
+                    <dd class="result">Запуск блога для сайта, карт, соцсетей и других сервисов. Еженедельный выпуск статей, регулярная email-рассылка, профессиональная редактура, SEO-продвижение и техническое сопровождение.</dd>
+                  </dl>
+                </div>
+              </div>
+              <button type="button" class="expand" aria-controls="content-growth-result" aria-expanded="false" hidden>Показать полностью</button>
+            </article>
+          </div>
         </div>
       </div>
       <div class="terms">
         <div>
           <p><strong>Фиксированные цены. Понятный объём работ. Никаких неожиданных доплат.</strong></p>
-          <p>Рекламный бюджет оплачивается отдельно. Подробный состав и условия пакетов представлены на странице услуг.</p>
         </div>
         <a class="more out" href="services.html#packages">Подробнее о пакетах</a>
       </div>
@@ -259,8 +262,8 @@
           </article>
         </div>
         <div class="controls" hidden>
-          <button type="button" aria-label="Предыдущее объявление" aria-controls="offers" data-step="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2L13 1M2 12l11 11"/></svg></button>
-          <button type="button" aria-label="Следующее объявление" aria-controls="offers" data-step="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12H30L19 1M30 12L19 23"/></svg></button>
+          <button type="button" aria-label="Предыдущее объявление" aria-controls="offers" data-step="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12H29M19 2L29 12 19 22"/></svg></button>
+          <button type="button" aria-label="Следующее объявление" aria-controls="offers" data-step="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12H29M19 2L29 12 19 22"/></svg></button>
           <span role="status" class="sr"></span>
         </div>
       </div>
@@ -295,8 +298,8 @@
       <div class="carousel-heading">
         <h2 id="home-cases-heading">А, ну и шо-то там делали ещё</h2>
         <div class="controls" hidden>
-          <button type="button" aria-label="Предыдущий кейс" aria-controls="cases" data-step="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2L13 1M2 12l11 11"/></svg></button>
-          <button type="button" aria-label="Следующий кейс" aria-controls="cases" data-step="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12H30L19 1M30 12L19 23"/></svg></button>
+          <button type="button" aria-label="Предыдущий кейс" aria-controls="cases" data-step="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12H29M19 2L29 12 19 22"/></svg></button>
+          <button type="button" aria-label="Следующий кейс" aria-controls="cases" data-step="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12H29M19 2L29 12 19 22"/></svg></button>
           <span role="status" class="sr"></span>
         </div>
       </div>
