@@ -11,9 +11,9 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.pdf': 'application/pdf',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8'
 };
-const resources = /^\/(?:robots\.txt|assets\/(?:fonts\/\w+\.woff2|[\w-]+\.(?:css|js|svg))|images\/(?:photo\.jpg|og-preview\.jpg|call-us-banner\.webp|homelander-advantages\.webp)|files\/resume\.pdf)$/;
+const resources = /^\/(?:robots\.txt|sitemap\.xml|assets\/(?:fonts\/\w+\.woff2|[\w-]+\.(?:css|js|svg))|images\/(?:photo\.jpg|og-preview\.jpg|call-us-banner\.webp|homelander-advantages\.webp)|files\/resume\.pdf)$/;
 
 createServer(async (req, res) => {
   const path = req.url.split('?')[0];

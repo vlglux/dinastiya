@@ -7,7 +7,7 @@
 - Корневые HTML — [главная](index.html), [услуги](services.html), [кейсы](projects.html), [обо мне](about.html), [контакты](contacts.html), [404](404.html).
 - assets/ — CSS, JS, favicon и локальные WOFF2 с лицензиями OFL.
 - images/ — портрет, два баннера рабочего сайта и фирменная OG-обложка.
-- [robots.txt](robots.txt) — правила обхода поисковыми роботами; sitemap.xml создаётся при деплое.
+- [robots.txt](robots.txt) — правила обхода поисковыми роботами; [sitemap.xml](sitemap.xml) — пять основных адресов Layero.
 - files/ — публичный PDF-резюме и его побайтовая копия в JS для автономного скачивания. Хранение в Git полного резюме (files/resume.pdf, files/resume-download.js) и портрета (images/photo.jpg) согласовано владельцем 19.12.2026.
 - scripts/ — локальный сервер предпросмотра и синхронизация общей разметки.
 - docs/ — рабочая документация. Локальный archive/ хранит историю этапов отдельно от Git.
@@ -35,7 +35,7 @@
       node -e "const fs=require('node:fs');fs.writeFileSync('files/resume-download.js','window.localResumeDownloadUrl = '+JSON.stringify('data:application/pdf;base64,'+fs.readFileSync('files/resume.pdf').toString('base64'))+';
 ')"
 
-- Перед публикацией проверить все страницы и маршруты, загрузку ресурсов, контакты, карусели, меню и скачивание. Хостинг должен отдавать страницы по согласованным коротким URL и правильный HTTP 404. Публикуются шесть HTML, robots.txt, итоговый sitemap.xml и каталоги assets/, images/, files/. Рабочие документы, архив, скрипты разработки и служебные файлы оставляются вне публичного корня. Задачи SEO при деплое описаны в [docs/seo.md](docs/seo.md), этапы запуска — в [docs/launch.md](docs/launch.md).
+- Перед публикацией проверить все страницы и маршруты, загрузку ресурсов, контакты, карусели, меню и скачивание. Хостинг должен отдавать страницы по согласованным коротким URL и правильный HTTP 404. Публикуются шесть HTML, robots.txt, итоговый sitemap.xml и каталоги assets/, images/, files/. Исключение рабочих документов, скриптов и служебных файлов из публичного корня отложено владельцем. Архив исключён из Git. Задачи SEO при деплое описаны в [docs/seo.md](docs/seo.md), этапы запуска — в [docs/launch.md](docs/launch.md).
 
 ## Локальные скиллы
 
