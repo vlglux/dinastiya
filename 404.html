@@ -12,6 +12,11 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta name="theme-color" content="#080808">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <noscript id="page-resources">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/inside.css">
+  </noscript>
   <script>
     // GitHub Pages отдаёт этот шаблон по исходному ошибочному URL, в том числе вложенному.
     // На основном домене корень сайта будет /, при открытии файла сохраняем относительные пути.
@@ -22,14 +27,14 @@
       document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('.skip').href = location.href.split('#')[0] + '#main';
       });
+      document.write('<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>');
+      document.write('<link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>');
     }
+    // Подключаем фиксированную разметку ресурсов только после установки base.
+    // Иначе браузер может заранее запросить их относительно ошибочного URL.
+    document.write(document.getElementById('page-resources').textContent);
+    document.write('<script src="assets/menu.js" defer><\/script>');
   </script>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/inside.css">
-  <script src="assets/menu.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
